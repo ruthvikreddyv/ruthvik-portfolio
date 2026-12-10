@@ -71,7 +71,7 @@ const jsonLd = {
   email: "mailto:ruthvikreddyv@gmail.com",
   sameAs: [
     "https://github.com/ruthvikreddyv",
-    "https://linkedin.com/in/ruthvik-reddy-v",
+    "https://linkedin.com/in/ruthvikreddyv",
   ],
   affiliation: {
     "@type": "CollegeOrUniversity",

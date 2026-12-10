@@ -25,7 +25,7 @@ const contactItems = [
 
 const socials = [
   { icon: IconGithub, label: "GitHub", href: "https://github.com/ruthvikreddyv" },
-  { icon: IconLinkedin, label: "LinkedIn", href: "https://linkedin.com/in/ruthvik-reddy-v" },
+  { icon: IconLinkedin, label: "LinkedIn", href: "https://linkedin.com/in/ruthvikreddyv" },
 ];
 
 export function ContactSection() {

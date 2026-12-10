@@ -7,14 +7,13 @@ I am a Computer Science Engineering (Data Science) graduate with research and so
 
 I am interested in developing intelligent systems that combine machine learning, graph learning, multimodal AI, and emerging technologies to solve real-world problems.
 
-Currently, I am working as a Research Intern at IIIT Naya Raipur, contributing to research in AI-driven wireless communication systems, intelligent networking, and multimodal machine learning.
+At IIIT Naya Raipur, I researched graph-based resource allocation for cellular V2X networks under Prof. Rajarshi Mahapatra.
 
-## Research Interestss
+## Research Interests
 
 
 * Artificial Intelligence and Machine Learning
 * Graph Neural Networks
-* 
 * Deep Reinforcement Learning
 * 5G/6G Wireless Communication
 * AI for Wireless Networks
@@ -93,12 +92,12 @@ Currently, I am working as a Research Intern at IIIT Naya Raipur, contributing t
 ## Experience
 ### Research Intern — IIIT Naya Raipur
 
-**January 2026 – Present**
+**2026**
 
-* Conducting research on AI-driven wireless communication systems, intelligent networking, and multimodal machine learning.
-* Developing end-to-end machine learning pipelines involving preprocessing, feature engineering, model training, hyperparameter optimization, and evaluation.
-* Implementing deep learning, graph neural network, and reinforcement learning models for wireless communication applications.
-* Contributing to research publications through literature review, experimental design, quantitative analysis, and manuscript preparation.
+* Conducted research on AI-driven wireless communication systems, intelligent networking, and multimodal machine learning.
+* Developed end-to-end machine learning pipelines involving preprocessing, feature engineering, model training, hyperparameter optimization, and evaluation.
+* Implemented deep learning, graph neural network, and reinforcement learning models for wireless communication applications.
+* Contributed to research publications through literature review, experimental design, quantitative analysis, and manuscript preparation.
 
 ### Software Developer Intern — Cypwng, Hyderabad
 
@@ -109,7 +108,16 @@ Currently, I am working as a Research Intern at IIIT Naya Raipur, contributing t
 * Designed RESTful APIs for integration with a Next.js frontend.
 * Built EMI calculation and repayment scheduling services supporting multiple loan products.
 
+## Publications and manuscripts
+
+* **Published**, IEEE Communications Letters (2026). Edge-Aware Dueling Double Deep Q Network for C-V2X Resource Allocation.
+* **Under revision**, IEEE Networking Letters (2026). Scalable Resource Allocation Using Graph Learning in 6G for Reliable V2X Communication.
+
 ## Featured Projects
+
+### SkyGuard-AI
+
+Evaluated RF classification and anomaly detection on simulated spectrograms with interference and overlapping signals.
 
 ### ArchViz-XR
 
@@ -185,7 +193,7 @@ A natural language processing application for analyzing sentiment in personal jo
 
 ## Education
 
-### Bachelor of Technology (Honours)
+### Bachelor of Technology
 
 **Computer Science Engineering — Data Science**
 

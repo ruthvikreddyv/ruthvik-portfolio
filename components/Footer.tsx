@@ -18,7 +18,7 @@ export function Footer() {
             <IconGithub className="w-5 h-5" />
           </a>
           <a
-            href="https://linkedin.com/in/ruthvik-reddy-v"
+            href="https://linkedin.com/in/ruthvikreddyv"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"

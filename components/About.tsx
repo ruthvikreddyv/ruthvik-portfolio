@@ -5,7 +5,7 @@ import { IconPin, IconCode, IconBrain, IconTarget } from "@/components/icons";
 const facts = [
   { icon: IconPin, label: "Based in", value: "Hyderabad, India" },
   { icon: IconCode, label: "Core strengths", value: "Software Engineering · AI/ML" },
-  { icon: IconBrain, label: "Currently", value: "Research Intern, IIIT Naya Raipur" },
+  { icon: IconBrain, label: "Research experience", value: "Research Intern, IIIT Naya Raipur" },
   { icon: IconTarget, label: "Open to", value: "SWE · AI/ML · Research · Grad School" },
 ];
 
@@ -25,31 +25,13 @@ export function About() {
         <Reveal delay={100}>
           <div className="space-y-5 text-lg leading-relaxed text-ink-soft">
             <p>
-              I&apos;m a Computer Science graduate who enjoys building real software as
-              much as researching how to make it smarter — spanning backend
-              engineering, applied machine learning, blockchain, and extended
-              reality. As a Research Intern at IIIT Naya Raipur, I also work on a
-              NMICPS-funded project applying AI/ML to network management and signal
-              processing for 5G and beyond, including graph neural network and
-              reinforcement learning models for wireless resource allocation.
+              At IIIT Naya Raipur, I worked with Prof. Rajarshi Mahapatra on an NMICPS-funded project. We studied how a vehicle&apos;s choice of radio resources affects nearby links, measuring packet delivery, throughput, and delay across traffic densities.
             </p>
             <p>
-              On the engineering side, I bring hands-on software development
-              experience: as a Software Developer Intern at Cypwng I built backend
-              systems for a fintech lending platform in Django, FastAPI, and
-              PostgreSQL, with secure OTP authentication and role-based access
-              control. I&apos;ve also built EduChain, a blockchain-based credential
-              verification platform on Ethereum, and ArchViz-XR, an AI-powered XR
-              framework that turns research diagrams into interactive 3D scientific
-              visualisations.
+              At Cypwng, I built Django and PostgreSQL services for loan processing, repayment schedules, and OTP authentication. In EduChain, I used FastAPI and Ethereum to let a verifier check whether an academic credential matches the one an issuer registered.
             </p>
             <p>
-              My work has contributed to research manuscripts under review at
-              international journals and conferences, spanning blockchain systems and
-              graph-learning-based wireless resource allocation. I&apos;m open to
-              opportunities that let me keep building at this intersection — whether
-              that&apos;s a software engineering role, an AI/ML position, a research
-              internship, or graduate study.
+              I&apos;m seeking graduate research opportunities in computer science, AI, and machine learning. I&apos;m especially interested in graph learning, computer vision, and how models behave when conditions change.
             </p>
           </div>
         </Reveal>

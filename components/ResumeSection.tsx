@@ -4,13 +4,13 @@ import { IconDownload, IconEye } from "@/components/icons";
 const documents = [
   {
     label: "Curriculum Vitae",
-    description: "Full academic CV — research objective, education record, and project supervisors.",
+    description: "Education, research projects, supervisors, publications, and academic references.",
     file: "/Ruthvik_CV.pdf",
     primary: true,
   },
   {
     label: "Résumé",
-    description: "One-page summary tailored for AI research and software engineering roles.",
+    description: "Research and software development experience, project contributions, and technical skills.",
     file: "/Ruthvik_Resume.pdf",
     primary: false,
   },

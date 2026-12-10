@@ -3,40 +3,22 @@ import { IconBook } from "@/components/icons";
 
 const publications = [
   {
-    title:
-      "Scalable Resource Allocation Using Graph Learning in 6G for Hyper-Reliable V2X Communication",
-    venue: "IEEE Network Letters",
-    year: "2026",
-    status: "Submitted",
-  },
-  {
-    title:
-      "Graph Neural Network-Based Deep Reinforcement Learning for Resource Allocation in V2X Communication",
+    title: "Edge-Aware Dueling Double Deep Q Network for C-V2X Resource Allocation",
     venue: "IEEE Communications Letters",
     year: "2026",
-    status: "Submitted",
+    status: "Published",
   },
   {
-    title:
-      "EduChain: A Blockchain-Based Framework for Decentralised Academic Credential Verification",
-    venue: "Journal of Java & Information Technology (JJCIT)",
+    title: "Scalable Resource Allocation Using Graph Learning in 6G for Reliable V2X Communication",
+    venue: "IEEE Networking Letters",
     year: "2026",
-    status: "Submitted",
-  },
-  {
-    title:
-      "ArchViz-XR: AI-Powered Extended Reality Framework for Scientific Knowledge Visualization",
-    venue: "ITcon — Journal of Information Technology in Construction",
-    year: "2026",
-    status: "Submitted",
+    status: "Under revision",
   },
 ];
 
 const statusStyles: Record<string, string> = {
-  Submitted: "bg-gold-tint text-gold",
-  "Under Review": "bg-gold-tint text-gold",
-  Accepted: "bg-teal-tint text-teal",
-  Draft: "bg-violet-tint text-violet",
+  Published: "bg-teal-tint text-teal",
+  "Under revision": "bg-gold-tint text-gold",
 };
 
 export function Publications() {
@@ -57,10 +39,7 @@ export function Publications() {
 
       <Reveal delay={100}>
         <p className="text-ink-soft mb-12 max-w-2xl">
-          Research spanning graph learning and deep reinforcement learning for
-          next-generation V2X communication, blockchain-based academic
-          verification, and AI-powered extended reality for scientific
-          visualization.
+          My work on graph learning for vehicle-to-everything communication examines how vehicles share spectrum as traffic density and interference change.
         </p>
       </Reveal>
 

@@ -3,7 +3,7 @@ import { IconBook } from "@/components/icons";
 
 const records = [
   {
-    degree: "B.Tech (Honours), Computer Science Engineering (Data Science)",
+    degree: "B.Tech, Computer Science and Engineering (Data Science)",
     institute: "Chhattisgarh Swami Vivekanand Technical University, Bhilai",
     period: "2022 – 2026",
     score: "7.41 CGPA",

@@ -33,12 +33,7 @@ export function Hero() {
 
           <Reveal delay={200}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-              Computer Science (Data Science) graduate with a strong foundation in
-              software engineering, backend development, and applied AI/ML — from
-              building production fintech and blockchain systems to researching
-              computer vision, graph neural networks, and reinforcement learning,
-              including applications in wireless communications. Backed by research
-              manuscripts under review.
+              I study how graph neural networks and reinforcement learning can help vehicles share limited radio spectrum. My research at IIIT Naya Raipur led to a paper in IEEE Communications Letters. I also build software for lending workflows and academic credential verification.
             </p>
           </Reveal>
 

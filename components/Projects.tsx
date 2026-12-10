@@ -38,11 +38,10 @@ const projects: Project[] = [
       "Developed multimodal AI modules for entity extraction, relationship reasoning, spatial scene construction, and adaptive content generation, eliminating manual AR authoring.",
       "Implemented interactive visualisation with AI-generated explanations, voice interaction, and real-time exploration of Transformer architectures and scientific workflows.",
     ],
-    badge: "Draft manuscript",
     featured: true,
   },
   {
-    title: "GNN-DRL & GNN-SPN",
+    title: "GNN-D3QN & GNN-SPN",
     subtitle: "AI-Based Resource Allocation for V2X Networks",
     categories: ["Wireless", "AI/ML"],
     supervisor: "Prof. Rajarshi Mahapatra",
@@ -53,8 +52,19 @@ const projects: Project[] = [
       "Evaluated performance under varying vehicle densities using V2I throughput, latency, interference management, packet delivery ratio, and reliability metrics.",
       "Conducted comparative analysis against conventional DRL approaches, demonstrating improved spectrum utilisation, network stability, and communication efficiency through graph-based learning.",
     ],
-    badge: "Under review — IEEE ANTS 2026",
+    badge: "Published in IEEE Communications Letters",
     featured: true,
+  },
+  {
+    title: "SkyGuard-AI",
+    subtitle: "RF Signal Classification and Anomaly Detection",
+    categories: ["Wireless", "AI/ML"],
+    icon: IconRadio,
+    tech: ["Python", "CNNs", "Autoencoders", "Spectrograms"],
+    bullets: [
+      "Classified simulated RF signals using time-frequency spectrograms.",
+      "Evaluated classification and anomaly detection with overlapping signals and interference.",
+    ],
   },
   {
     title: "EduChain",
@@ -68,7 +78,6 @@ const projects: Project[] = [
       "Integrated IPFS with SHA-256 cryptographic hashing to provide tamper-evident storage while enabling decentralised document retrieval.",
       "Built a FastAPI backend with a wallet-authenticated Next.js frontend using Ethers.js, enabling trustless verification without centralised intermediaries.",
     ],
-    badge: "Under review — Computer Networks",
   },
   {
     title: "LendFundz",

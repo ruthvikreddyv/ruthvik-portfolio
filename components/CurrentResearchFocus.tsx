@@ -5,7 +5,7 @@ const focus = [
   {
     icon: IconRadio,
     title: "AI for 5G/6G Networks",
-    body: "Applying AI/ML to network management and signal processing under a NMICPS-funded research project at IIIT Naya Raipur, targeting intelligent, adaptive 5G-and-beyond systems.",
+    body: "Studying how network management policies adapt as the number of vehicles and the interference between radio links change.",
   },
   {
     icon: IconNetwork,
@@ -50,8 +50,7 @@ export function CurrentResearchFocus() {
       </Reveal>
       <Reveal delay={100}>
         <p className="text-ink-soft mb-12 max-w-2xl">
-          What I&apos;m actively working on right now, as part of my research at IIIT
-          Naya Raipur and independent project work.
+          Research questions from my work at IIIT Naya Raipur and my independent projects.
         </p>
       </Reveal>
 
