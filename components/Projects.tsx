@@ -17,6 +17,8 @@ type Category = "All" | "AI/ML" | "Wireless" | "Blockchain" | "XR" | "Web";
 interface Project {
   title: string;
   subtitle: string;
+  repository: string;
+  liveUrl?: string;
   categories: Category[];
   supervisor?: string;
   tech: string[];
@@ -29,6 +31,8 @@ interface Project {
 const projects: Project[] = [
   {
     title: "ArchViz-XR",
+    repository: "archviz-xr",
+    liveUrl: "https://archviz-xr-nlp.vercel.app",
     subtitle: "AI-Powered XR Framework for Scientific Knowledge Visualisation",
     categories: ["XR", "AI/ML"],
     icon: IconGoggles,
@@ -41,22 +45,30 @@ const projects: Project[] = [
     featured: true,
   },
   {
-    title: "GNN-D3QN & GNN-SPN",
-    subtitle: "AI-Based Resource Allocation for V2X Networks",
+    title: "GNN-D3QN",
+    repository: "gnn-d3qn",
+    subtitle: "Deep Reinforcement Learning for C-V2X",
     categories: ["Wireless", "AI/ML"],
     supervisor: "Prof. Rajarshi Mahapatra",
     icon: IconRadio,
-    tech: ["Graph Neural Networks", "Deep RL", "TensorFlow", "V2X", "6G"],
-    bullets: [
-      "Implemented Graph Neural Network-integrated Deep Reinforcement Learning (GNN-DRL) and GNN with Successive Policy Networks (GNN-SPN) for dynamic radio resource allocation in high-mobility V2X communication networks.",
-      "Evaluated performance under varying vehicle densities using V2I throughput, latency, interference management, packet delivery ratio, and reliability metrics.",
-      "Conducted comparative analysis against conventional DRL approaches, demonstrating improved spectrum utilisation, network stability, and communication efficiency through graph-based learning.",
-    ],
+    tech: ["Graph Neural Networks", "Deep RL", "TensorFlow"],
+    bullets: ["Models interference between vehicle links to allocate radio resources and transmit power.", "Evaluates throughput and packet delivery as vehicle density changes."],
     badge: "Published in IEEE Communications Letters",
     featured: true,
   },
   {
+    title: "GNN-SPN",
+    repository: "gnn-spn",
+    subtitle: "Graph-Based Resource Allocation in V2X Networks",
+    categories: ["Wireless", "AI/ML"],
+    supervisor: "Prof. Rajarshi Mahapatra",
+    icon: IconRadio,
+    tech: ["Graph Learning", "PPO", "V2X"],
+    bullets: ["Combines supervised pretraining with reinforcement learning for resource allocation.", "Compares policies across vehicle densities in simulation."],
+  },
+  {
     title: "SkyGuard-AI",
+    repository: "skyguard-ai",
     subtitle: "RF Signal Classification and Anomaly Detection",
     categories: ["Wireless", "AI/ML"],
     icon: IconRadio,
@@ -68,6 +80,8 @@ const projects: Project[] = [
   },
   {
     title: "EduChain",
+    repository: "educhain",
+    liveUrl: "https://educhain-blush.vercel.app",
     subtitle: "Blockchain-Based Academic Credential Verification",
     categories: ["Blockchain", "Web"],
     supervisor: "Mrs. Divya Shukla",
@@ -81,6 +95,8 @@ const projects: Project[] = [
   },
   {
     title: "LendFundz",
+    repository: "lendfundz",
+    liveUrl: "https://lendfundz.vercel.app",
     subtitle: "Loan Management & Financial Workflow Automation Platform",
     categories: ["Web"],
     supervisor: "Dr. Nachiket Tapas",
@@ -94,6 +110,8 @@ const projects: Project[] = [
   },
   {
     title: "ParkEase",
+    repository: "parkease",
+    liveUrl: "https://parkease-demo-iota.vercel.app",
     subtitle: "Real-Time Smart Parking Allocation System",
     categories: ["AI/ML", "Web"],
     supervisor: "Mr. Abhinaw Jagtap",
@@ -107,6 +125,8 @@ const projects: Project[] = [
   },
   {
     title: "Mental Health Detector",
+    repository: "mental-health-tracker",
+    liveUrl: "https://mental-health-tracker-rosy.vercel.app",
     subtitle: "Journal Sentiment Analysis Application",
     categories: ["AI/ML"],
     supervisor: "Mr. Ramakant Ganjeshwar",
@@ -117,6 +137,46 @@ const projects: Project[] = [
       "Applied NLP techniques for text preprocessing, feature extraction, and sentiment classification.",
       "Built visualisation dashboards to track longitudinal mood trends and behavioural changes.",
     ],
+  },
+  {
+    title: "Contact Sheet",
+    repository: "photo-sharing-platform",
+    liveUrl: "https://photo-sharing-platform-five.vercel.app",
+    subtitle: "Event Photo Sharing",
+    categories: ["Web"],
+    icon: IconServer,
+    tech: ["React","Express","Prisma"],
+    bullets: ["Teams upload and curate event photographs. Customers open a published gallery using a private link and PIN."],
+  },
+  {
+    title: "Seva Pravaham",
+    repository: "seva-pravaham",
+    liveUrl: "https://seva-pravaham.vercel.app",
+    subtitle: "Telugu and English Income Certificate Workflow",
+    categories: ["Web"],
+    icon: IconServer,
+    tech: ["Next.js","TypeScript","PostgreSQL"],
+    bullets: ["Clerks, field officers, and decision officers move applications through document scrutiny, field verification, and final review."],
+  },
+  {
+    title: "Field to Family",
+    repository: "field-to-family",
+    liveUrl: "https://field-to-family.vercel.app",
+    subtitle: "Vegetable Delivery in Hyderabad",
+    categories: ["Web"],
+    icon: IconServer,
+    tech: ["Next.js","Google Apps Script"],
+    bullets: ["Customers browse vegetables, check their delivery pincode, and place orders."],
+  },
+  {
+    title: "Ruthvik Portfolio",
+    repository: "ruthvik-portfolio",
+    liveUrl: "https://ruthvik-portfolio-gules.vercel.app",
+    subtitle: "Research and Software Engineering Portfolio",
+    categories: ["Web"],
+    icon: IconServer,
+    tech: ["Next.js","TypeScript"],
+    bullets: ["Brings together my research papers, project demos, experience, CV, and résumé."],
   },
 ];
 
@@ -174,8 +234,11 @@ export function Projects() {
                   <p.icon className="w-5 h-5" />
                 </span>
                 <div>
+                  <span className="text-xs font-medium text-teal">{p.liveUrl ? "Live demo" : "View on GitHub"}</span>
                   <h3 className="font-display text-xl font-semibold text-ink group-hover:text-teal transition-colors">
-                    {p.title}
+                    <a href={p.liveUrl ?? `https://github.com/ruthvikreddyv/${p.repository}`} target="_blank" rel="noopener noreferrer" className="underline decoration-teal/40 underline-offset-4 hover:decoration-teal focus-visible:outline-2" aria-label={`${p.title} — ${p.liveUrl ? "live demo" : "GitHub repository"} (opens in a new tab)`}>
+                      {p.title}
+                    </a>
                   </h3>
                   <p className="text-sm text-ink-soft mt-0.5">{p.subtitle}</p>
                 </div>
