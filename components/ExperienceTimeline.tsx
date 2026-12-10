@@ -4,13 +4,12 @@ const timeline = [
   {
     title: "Research Intern",
     subtitle: "IIIT Naya Raipur",
-    date: "Jan 2026 – Present",
-    current: true,
+    date: "2026",
+    current: false,
     bullets: [
-      "Conducting research on AI-driven wireless communication systems, intelligent networking, and multimodal machine learning as part of the NMICPS-funded project on AI/ML-based Network Management and Signal Processing for 5G and Beyond.",
-      "Developing end-to-end ML pipelines involving data preprocessing, feature engineering, model training, hyperparameter optimisation, and reproducible experimental evaluation.",
-      "Implementing and evaluating deep learning, graph neural network, and reinforcement learning models for intelligent resource allocation, signal processing, and wireless communication applications.",
-      "Contributing to scientific publications through literature review, experimental design, quantitative performance analysis, and manuscript preparation for international journals and conferences.",
+      "Worked with Prof. Rajarshi Mahapatra on an NMICPS-funded project on network management and signal processing for 5G and beyond.",
+      "Developed graph-based policies for selecting radio resources and transmit power in cellular V2X networks.",
+      "Compared V2I throughput, V2V packet delivery, delay, and interference as vehicle density changed.",
     ],
   },
   {
