@@ -140,6 +140,7 @@ section[id] {
 }
 
 button { cursor: pointer; }
+header { transition-property: none !important; }
 header nav > a:first-child span:first-child {
   background: #3447d8;
   color: white;
@@ -147,7 +148,8 @@ header nav > a:first-child span:first-child {
 }
 header nav > div > a, header nav button { border-radius: 30px; }
 header nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.eyebrow { display: none; }
+section > .reveal > .eyebrow { display: none; }
+.eyebrow { color: var(--teal); font-size: .9rem; font-weight: 600; }
 main section:not(#home) { padding-block: clamp(3rem, 5vw, 5rem); }
 main section h2 {
   font: 600 clamp(2.1rem, 3.6vw, 3.1rem)/1.1 var(--font-display), sans-serif;

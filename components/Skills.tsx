@@ -128,7 +128,7 @@ export function Skills() {
 
         <Reveal delay={200}>
           <div className="corner-frame rounded-2xl border border-line bg-surface p-7 h-fit lg:sticky lg:top-24">
-            <p className="eyebrow mb-6">core_proficiency</p>
+            <p className="eyebrow mb-6">Core skills</p>
             <div className="space-y-5">
               {proficiency.map((s) => (
                 <SkillBar key={s.label} label={s.label} level={s.level} />

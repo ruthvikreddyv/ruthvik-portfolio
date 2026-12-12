@@ -263,7 +263,7 @@ function ProjectCard({ project: p }: { project: Project }) {
           <p>{p.tech.join(" · ")}</p>
         </div>
         <div className="work-links">
-          {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
+          {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">Live demo <IconArrowUpRight className="size-4" /></a>}
           {source && <a href={source} target="_blank" rel="noopener noreferrer"><IconGithub className="size-4" /> Code</a>}
           <button onClick={toggle} aria-expanded={expanded} aria-controls={panel}>
             {expanded ? "Less −" : "Details +"}
