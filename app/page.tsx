@@ -19,14 +19,14 @@ export default function Home() {
       <Navbar />
       <main className="bg-paper text-ink">
         <Hero />
+        <Projects />
+        <Publications />
         <About />
         <ResearchInterests />
         <CurrentResearchFocus />
+        <ExperienceTimeline />
         <Education />
         <Skills />
-        <ExperienceTimeline />
-        <Projects />
-        <Publications />
         <Certifications />
         <ResumeSection />
         <ContactSection />

@@ -1,21 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { IconMenu, IconClose } from "@/components/icons";
 
 const links = [
-  { href: "#home", label: "Home" },
+  { href: "#projects", label: "Projects" },
+  { href: "#publications", label: "Publications" },
   { href: "#about", label: "About" },
   { href: "#research", label: "Research" },
   { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#publications", label: "Publications" },
   { href: "#contact", label: "Contact" },
 ];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [open]);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -30,22 +41,23 @@ export function Navbar() {
       className={`sticky top-0 z-50 transition-colors duration-300 ${
         scrolled
           ? "bg-paper/90 backdrop-blur-md border-b border-line"
-          : "bg-transparent border-b border-transparent"
+          : "bg-paper border-b border-line"
       }`}
     >
       <nav className="mx-auto max-w-6xl flex items-center justify-between px-5 md:px-8 py-4">
         <a
           href="#home"
+          onClick={() => setOpen(false)}
           className="flex items-center gap-2 font-display font-semibold text-lg tracking-tight text-ink"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-md border border-teal/40 bg-teal-tint font-mono text-sm text-teal">
             RV
           </span>
-          <span className="hidden sm:inline">Ruthvik Reddy</span>
+          <span className="inline">Ruthvik Reddy</span>
         </a>
 
         <div className="flex items-center gap-2 md:gap-5">
-          <div className="hidden lg:flex items-center gap-6 text-sm font-medium">
+          <div className="hidden lg:flex items-center gap-5 text-sm font-medium">
             {links.map((link) => (
               <a
                 key={link.href}
@@ -69,6 +81,7 @@ export function Navbar() {
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
+            ref={menuButton}
           >
             {open ? <IconClose className="w-5 h-5" /> : <IconMenu className="w-5 h-5" />}
           </button>
@@ -76,7 +89,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="lg:hidden border-t border-line bg-paper/95 backdrop-blur-md">
+        <div className="absolute inset-x-0 max-h-[80dvh] overflow-y-auto lg:hidden border-t border-line bg-paper/95 backdrop-blur-md">
           <div className="mx-auto max-w-6xl px-5 py-4 flex flex-col gap-1 text-sm">
             {links.map((link) => (
               <a
@@ -94,7 +107,7 @@ export function Navbar() {
               className="mt-2 rounded-md bg-ink px-3 py-2.5 text-center font-medium text-paper"
               onClick={() => setOpen(false)}
             >
-              Download Resume
+              Download CV
             </a>
           </div>
         </div>

@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import type { SVGProps, ReactElement } from "react";
-import { Reveal } from "@/components/Reveal";
-import { IconGithub, IconFilter } from "@/components/icons";
+import { IconGithub, IconArrowUpRight } from "@/components/icons";
 import {
   IconGoggles,
   IconRadio,
@@ -24,7 +23,7 @@ interface Project {
   tech: string[];
   bullets: string[];
   badge?: string;
-  featured?: boolean;
+  privateSource?: boolean;
   icon: (props: SVGProps<SVGSVGElement>) => ReactElement;
 }
 
@@ -41,41 +40,6 @@ const projects: Project[] = [
       "Designed an automated semantic-to-spatial XR compilation pipeline that transforms research paper diagrams into immersive 3D AR experiences using NLP, computer vision, and scene graph generation.",
       "Developed multimodal AI modules for entity extraction, relationship reasoning, spatial scene construction, and adaptive content generation, eliminating manual AR authoring.",
       "Implemented interactive visualisation with AI-generated explanations, voice interaction, and real-time exploration of Transformer architectures and scientific workflows.",
-    ],
-    featured: true,
-  },
-  {
-    title: "GNN-D3QN",
-    repository: "gnn-d3qn",
-    subtitle: "Deep Reinforcement Learning for C-V2X",
-    categories: ["Wireless", "AI/ML"],
-    supervisor: "Prof. Rajarshi Mahapatra",
-    icon: IconRadio,
-    tech: ["Graph Neural Networks", "Deep RL", "TensorFlow"],
-    bullets: ["Models interference between vehicle links to allocate radio resources and transmit power.", "Evaluates throughput and packet delivery as vehicle density changes."],
-    badge: "Published in IEEE Communications Letters",
-    featured: true,
-  },
-  {
-    title: "GNN-SPN",
-    repository: "gnn-spn",
-    subtitle: "Graph-Based Resource Allocation in V2X Networks",
-    categories: ["Wireless", "AI/ML"],
-    supervisor: "Prof. Rajarshi Mahapatra",
-    icon: IconRadio,
-    tech: ["Graph Learning", "PPO", "V2X"],
-    bullets: ["Combines supervised pretraining with reinforcement learning for resource allocation.", "Compares policies across vehicle densities in simulation."],
-  },
-  {
-    title: "SkyGuard-AI",
-    repository: "skyguard-ai",
-    subtitle: "RF Signal Classification and Anomaly Detection",
-    categories: ["Wireless", "AI/ML"],
-    icon: IconRadio,
-    tech: ["Python", "CNNs", "Autoencoders", "Spectrograms"],
-    bullets: [
-      "Classified simulated RF signals using time-frequency spectrograms.",
-      "Evaluated classification and anomaly detection with overlapping signals and interference.",
     ],
   },
   {
@@ -94,19 +58,27 @@ const projects: Project[] = [
     ],
   },
   {
-    title: "LendFundz",
-    repository: "lendfundz",
-    liveUrl: "https://lendfundz.vercel.app",
-    subtitle: "Loan Management & Financial Workflow Automation Platform",
+    title: "GNN-D3QN",
+    repository: "gnn-d3qn",
+    privateSource: true,
+    subtitle: "Deep Reinforcement Learning for C-V2X",
+    categories: ["Wireless", "AI/ML"],
+    supervisor: "Prof. Rajarshi Mahapatra",
+    icon: IconRadio,
+    tech: ["Graph Neural Networks", "Deep RL", "TensorFlow"],
+    bullets: ["Models interference between vehicle links to allocate radio resources and transmit power.", "Evaluates throughput and packet delivery as vehicle density changes."],
+    badge: "Published in IEEE Communications Letters",
+  },
+  {
+    title: "Seva Pravaham",
+    repository: "seva-pravaham",
+    privateSource: true,
+    liveUrl: "https://seva-pravaham.vercel.app",
+    subtitle: "Telugu and English Income Certificate Workflow",
     categories: ["Web"],
-    supervisor: "Dr. Nachiket Tapas",
     icon: IconServer,
-    tech: ["Django", "PostgreSQL", "REST API", "OTP Auth"],
-    bullets: [
-      "Developed a fintech platform supporting end-to-end loan lifecycle management, approval workflows, EMI computation, and repayment tracking.",
-      "Built scalable backend services using Django and PostgreSQL with REST APIs for seamless frontend integration.",
-      "Implemented OTP-based authentication, role-based access control, and secure session management for financial applications.",
-    ],
+    tech: ["Next.js","TypeScript","PostgreSQL"],
+    bullets: ["Clerks, field officers, and decision officers move applications through document scrutiny, field verification, and final review."],
   },
   {
     title: "ParkEase",
@@ -124,21 +96,6 @@ const projects: Project[] = [
     ],
   },
   {
-    title: "Mental Health Detector",
-    repository: "mental-health-tracker",
-    liveUrl: "https://mental-health-tracker-rosy.vercel.app",
-    subtitle: "Journal Sentiment Analysis Application",
-    categories: ["AI/ML"],
-    supervisor: "Mr. Ramakant Ganjeshwar",
-    icon: IconBrain,
-    tech: ["NLP", "Machine Learning", "Matplotlib"],
-    bullets: [
-      "Developed an AI-driven sentiment analysis application to monitor emotional and behavioural patterns from personal journal entries.",
-      "Applied NLP techniques for text preprocessing, feature extraction, and sentiment classification.",
-      "Built visualisation dashboards to track longitudinal mood trends and behavioural changes.",
-    ],
-  },
-  {
     title: "Contact Sheet",
     repository: "photo-sharing-platform",
     liveUrl: "https://photo-sharing-platform-five.vercel.app",
@@ -149,14 +106,45 @@ const projects: Project[] = [
     bullets: ["Teams upload and curate event photographs. Customers open a published gallery using a private link and PIN."],
   },
   {
-    title: "Seva Pravaham",
-    repository: "seva-pravaham",
-    liveUrl: "https://seva-pravaham.vercel.app",
-    subtitle: "Telugu and English Income Certificate Workflow",
+    title: "GNN-SPN",
+    repository: "gnn-spn",
+    subtitle: "Graph-Based Resource Allocation in V2X Networks",
+    categories: ["Wireless", "AI/ML"],
+    supervisor: "Prof. Rajarshi Mahapatra",
+    icon: IconRadio,
+    tech: ["Graph Learning", "PPO", "V2X"],
+    bullets: ["Combines supervised pretraining with reinforcement learning for resource allocation.", "Compares policies across vehicle densities in simulation."],
+  },
+  {
+    title: "Mental Health Detector",
+    repository: "mental-health-tracker",
+    liveUrl: "https://mental-health-tracker-rosy.vercel.app",
+    subtitle: "Mood Tracking and Private Journaling",
+    categories: ["AI/ML"],
+    supervisor: "Mr. Ramakant Ganjeshwar",
+    icon: IconBrain,
+    tech: ["NLP", "Django", "JavaScript"],
+    bullets: [
+      "The browser-based demo supports mood check-ins, journal prompts, and seven-day trends.",
+      "Applied NLP techniques for text preprocessing, feature extraction, and sentiment classification.",
+      "Built visualisation dashboards to track longitudinal mood trends and behavioural changes.",
+    ],
+  },
+  {
+    title: "LendFundz",
+    repository: "lendfundz",
+    privateSource: true,
+    liveUrl: "https://lendfundz.vercel.app",
+    subtitle: "Loan Management & Financial Workflow Automation Platform",
     categories: ["Web"],
+    supervisor: "Dr. Nachiket Tapas",
     icon: IconServer,
-    tech: ["Next.js","TypeScript","PostgreSQL"],
-    bullets: ["Clerks, field officers, and decision officers move applications through document scrutiny, field verification, and final review."],
+    tech: ["Django", "PostgreSQL", "REST API", "OTP Auth"],
+    bullets: [
+      "Developed a fintech platform supporting end-to-end loan lifecycle management, approval workflows, EMI computation, and repayment tracking.",
+      "Built scalable backend services using Django and PostgreSQL with REST APIs for seamless frontend integration.",
+      "Implemented OTP-based authentication, role-based access control, and secure session management for financial applications.",
+    ],
   },
   {
     title: "Field to Family",
@@ -167,6 +155,19 @@ const projects: Project[] = [
     icon: IconServer,
     tech: ["Next.js","Google Apps Script"],
     bullets: ["Customers browse vegetables, check their delivery pincode, and place orders."],
+  },
+  {
+    title: "SkyGuard-AI",
+    repository: "skyguard-ai",
+    privateSource: true,
+    subtitle: "RF Signal Classification and Anomaly Detection",
+    categories: ["Wireless", "AI/ML"],
+    icon: IconRadio,
+    tech: ["Python", "CNNs", "Autoencoders", "Spectrograms"],
+    bullets: [
+      "Classified simulated RF signals using time-frequency spectrograms.",
+      "Evaluated classification and anomaly detection with overlapping signals and interference.",
+    ],
   },
   {
     title: "Ruthvik Portfolio",
@@ -184,112 +185,91 @@ const filters: Category[] = ["All", "AI/ML", "Wireless", "Blockchain", "XR", "We
 
 export function Projects() {
   const [active, setActive] = useState<Category>("All");
-  const visible = projects.filter((p) => active === "All" || p.categories.includes(active));
+  const [query, setQuery] = useState("");
+  const [liveOnly, setLiveOnly] = useState(false);
+  const visible = projects.filter((project) => {
+    const searchable = [project.title, project.subtitle, ...project.tech, ...project.categories];
+    return (active === "All" || project.categories.includes(active))
+      && (!liveOnly || project.liveUrl)
+      && searchable.join(" ").toLowerCase().includes(query.trim().toLowerCase());
+  });
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-5 md:px-8 py-20 md:py-28 border-t border-line">
-      <Reveal>
-        <p className="eyebrow mb-3">projects.list()</p>
-      </Reveal>
-      <Reveal delay={60}>
-        <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-8">
-          Projects
-        </h2>
-      </Reveal>
+    <section id="projects" className="mx-auto max-w-6xl px-5 md:px-8 py-16">
+      <div className="work-heading">
+        <h2>Projects <sup aria-live="polite">{visible.length}</sup></h2>
+        <input type="search" placeholder="Search projects or tools" aria-label="Search projects or tools"
+          value={query} onChange={(event) => setQuery(event.target.value)} />
+      </div>
+      <div className="work-filter">
+        {filters.map((filter) => (
+          <button key={filter} aria-pressed={filter === active} onClick={() => setActive(filter)}>
+            {filter}
+          </button>
+        ))}
+        <label><input type="checkbox" checked={liveOnly}
+          onChange={(event) => setLiveOnly(event.target.checked)} /> Live demos only</label>
+      </div>
+      {visible.length === 0 && (
+        <div className="py-10 text-center">
+          <p role="status">No projects match those filters.</p>
+          <button className="mt-3 underline text-teal" onClick={() => {
+            setActive("All");
+            setQuery("");
+            setLiveOnly(false);
+          }}>Clear all filters</button>
+        </div>
+      )}
+      <div className="work-grid">
+        {visible.map((p) => <ProjectCard key={p.repository} project={p} />)}
+      </div>
+    </section>
+  );
+}
 
-      <Reveal delay={100}>
-        <div className="mb-10 flex flex-wrap items-center gap-2">
-          <span className="mr-1 flex items-center gap-1.5 text-xs font-mono text-ink-faint">
-            <IconFilter className="w-3.5 h-3.5" />
-            filter:
-          </span>
-          {filters.map((f) => (
-            <button
-              key={f}
-              onClick={() => setActive(f)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                active === f
-                  ? "bg-teal text-white"
-                  : "border border-line text-ink-soft hover:border-teal hover:text-teal"
-              }`}
-            >
-              {f}
-            </button>
+function ProjectCard({ project: p }: { project: Project }) {
+  const [expanded, setExpanded] = useState(false);
+  const source = p.privateSource ? undefined : `https://github.com/ruthvikreddyv/${p.repository}`;
+  const destination = p.liveUrl ?? source;
+  const panel = p.repository + "-details";
+  const toggle = () => setExpanded(!expanded);
+  return (
+    <article className="work-card">
+      <div className="cover" data-project={p.repository} aria-hidden="true">
+        <div className="sculpture">
+          {Array.from({ length: 17 }, (_, index) => (
+            <i key={index} style={{ transform: `rotate(${index * 8}deg) translateX(26%)` }} />
           ))}
         </div>
-      </Reveal>
-
-      <div className="grid gap-6 sm:grid-cols-2">
-        {visible.map((p, i) => (
-          <Reveal key={p.title} delay={100 + i * 70}>
-            <div
-              className={`group flex h-full flex-col rounded-xl border p-7 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ${
-                p.featured
-                  ? "border-teal/30 bg-gradient-to-br from-surface to-teal-tint"
-                  : "border-line bg-surface hover:border-teal/40"
-              }`}
-            >
-              <div className="mb-4 flex items-start gap-3">
-                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-teal-tint text-teal">
-                  <p.icon className="w-5 h-5" />
-                </span>
-                <div>
-                  <span className="text-xs font-medium text-teal">{p.liveUrl ? "Live demo" : "View on GitHub"}</span>
-                  <h3 className="font-display text-xl font-semibold text-ink group-hover:text-teal transition-colors">
-                    <a href={p.liveUrl ?? `https://github.com/ruthvikreddyv/${p.repository}`} target="_blank" rel="noopener noreferrer" className="underline decoration-teal/40 underline-offset-4 hover:decoration-teal focus-visible:outline-2" aria-label={`${p.title} — ${p.liveUrl ? "live demo" : "GitHub repository"} (opens in a new tab)`}>
-                      {p.title}
-                    </a>
-                  </h3>
-                  <p className="text-sm text-ink-soft mt-0.5">{p.subtitle}</p>
-                </div>
-              </div>
-
-              <ul className="space-y-2.5 mb-5 flex-1">
-                {p.bullets.map((b) => (
-                  <li key={b} className="flex gap-2.5 text-sm text-ink-soft leading-relaxed">
-                    <span className="mt-2 h-1 w-1 flex-none rounded-full bg-ink-faint" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {p.badge && (
-                <span className="mb-4 inline-flex w-fit items-center rounded-full bg-gold-tint px-3 py-1 font-mono text-xs font-medium text-gold">
-                  {p.badge}
-                </span>
-              )}
-
-              <div className="mt-auto flex flex-wrap gap-2 pt-4 border-t border-line">
-                {p.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-full bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-ink-soft"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-              {p.supervisor && (
-                <p className="mt-3 text-xs text-ink-faint">Supervisor: {p.supervisor}</p>
-              )}
-            </div>
-          </Reveal>
-        ))}
+        <p.icon className="size-6" />
       </div>
-
-      <Reveal delay={200}>
-        <div className="mt-10 flex justify-center">
-          <a
-            href="https://github.com/ruthvikreddyv"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-3 text-sm font-semibold text-ink hover:border-teal hover:text-teal transition-colors"
-          >
-            <IconGithub className="w-4 h-4" />
-            See more on GitHub
-          </a>
+      <div className="work-body">
+        <h3>
+          {destination ? (
+            <a href={destination} target="_blank" rel="noopener noreferrer">
+              {p.title}<IconArrowUpRight className="size-5 shrink-0" />
+            </a>
+          ) : (
+            <button aria-expanded={expanded} aria-controls={panel} onClick={toggle}>
+              {p.title}<span aria-hidden="true">{expanded ? "−" : "+"}</span>
+            </button>
+          )}
+        </h3>
+        <p>{p.subtitle}</p>
+        <div className="work-more" id={panel} hidden={!expanded}>
+          <ul>{p.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
+          {p.supervisor && <p>Supervisor · {p.supervisor}</p>}
+          {p.badge && <a href="#publications">{p.badge}</a>}
+          <p>{p.tech.join(" · ")}</p>
         </div>
-      </Reveal>
-    </section>
+        <div className="work-links">
+          {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
+          {source && <a href={source} target="_blank" rel="noopener noreferrer"><IconGithub className="size-4" /> Code</a>}
+          <button onClick={toggle} aria-expanded={expanded} aria-controls={panel}>
+            {expanded ? "Less −" : "Details +"}
+          </button>
+        </div>
+      </div>
+    </article>
   );
 }

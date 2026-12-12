@@ -1,103 +1,36 @@
 import Image from "next/image";
-import { Reveal } from "@/components/Reveal";
-import { IconArrowUpRight, IconDownload, IconMail } from "@/components/icons";
-
-const chips = ["Python · Django · FastAPI", "Machine Learning", "Graph Neural Networks", "Wireless Systems", "Blockchain"];
+import { IconGithub, IconLinkedin, IconArrowUpRight, IconDownload, IconPin } from "@/components/icons";
 
 export function Hero() {
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden grid-texture border-b border-line"
-    >
-      <div className="mx-auto max-w-6xl px-5 md:px-8 py-20 md:py-28 grid gap-14 md:grid-cols-[1.15fr_0.85fr] md:items-center">
-        <div>
-          <Reveal>
-            <p className="eyebrow mb-5">engineer.init()</p>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.2rem] font-semibold tracking-tight leading-[1.08] text-ink">
-              Ruthvik Reddy
-              <br />
-              <span className="text-teal">Veerannagari</span>
-            </h1>
-          </Reveal>
-
-          <Reveal delay={140}>
-            <p className="mt-5 font-mono text-sm text-ink-soft">
-              Software Engineer <span className="text-ink-faint">·</span> AI/ML Engineer{" "}
-              <span className="text-ink-faint">·</span> Computer Science Researcher
-            </p>
-          </Reveal>
-
-          <Reveal delay={200}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-              I study how graph neural networks and reinforcement learning can help vehicles share limited radio spectrum. My research at IIIT Naya Raipur led to a paper in IEEE Communications Letters. I also build software for lending workflows and academic credential verification.
-            </p>
-          </Reveal>
-
-          <Reveal delay={260}>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="/Ruthvik_Resume.pdf"
-                download
-                className="inline-flex items-center gap-2 rounded-md bg-teal px-5 py-3 text-sm font-semibold text-white hover:bg-teal-strong transition-colors shadow-sm"
-              >
-                <IconDownload className="w-4 h-4" />
-                Download Resume
-              </a>
-              <a
-                href="#research"
-                className="inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-3 text-sm font-semibold text-ink hover:border-teal hover:text-teal transition-colors"
-              >
-                View Research
-                <IconArrowUpRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-3 text-sm font-semibold text-ink hover:border-teal hover:text-teal transition-colors"
-              >
-                <IconMail className="w-4 h-4" />
-                Contact Me
-              </a>
-            </div>
-          </Reveal>
-
-          <Reveal delay={320}>
-            <div className="mt-10 flex flex-wrap gap-2">
-              {chips.map((chip) => (
-                <span
-                  key={chip}
-                  className="rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-ink-soft"
-                >
-                  {chip}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={200}>
-          <div className="mx-auto w-full max-w-xs md:max-w-sm">
-            <div className="corner-frame relative rounded-2xl bg-surface p-3 shadow-xl shadow-black/5 border border-line">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl">
-                <Image
-                  src="/profile.jpg"
-                  alt="Portrait of Ruthvik Reddy Veerannagari"
-                  fill
-                  sizes="(min-width: 768px) 320px, 320px"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between px-1 pb-1">
-                <span className="font-mono text-xs text-ink-faint">based_in: Hyderabad, IN</span>
-                <span className="flex h-2 w-2 rounded-full bg-teal" />
-              </div>
-            </div>
+    <section id="home" className="intro">
+      <div className="intro-inner mx-auto max-w-6xl px-5 md:px-8">
+        <div className="intro-copy">
+          <p className="role">AI researcher &amp; software engineer</p>
+          <h1>Ruthvik Reddy<br /><span>Veerannagari</span></h1>
+          <p className="bio">
+            I build machine learning models and full-stack applications.
+            At IIIT Naya Raipur, I studied how connected vehicles can share radio spectrum using graph learning.
+          </p>
+          <div className="intro-actions">
+            <a href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+            <a href="/Ruthvik_Resume.pdf" download><IconDownload className="size-4" /> Résumé</a>
           </div>
-        </Reveal>
+          <div className="intro-social">
+            <a href="https://github.com/ruthvikreddyv" aria-label="GitHub"><IconGithub className="size-5" /></a>
+            <a href="https://linkedin.com/in/ruthvikreddyv" aria-label="LinkedIn"><IconLinkedin className="size-5" /></a>
+            <a href="#publications">Publications <IconArrowUpRight className="size-4" /></a>
+          </div>
+        </div>
+        <figure className="portrait">
+          <div className="portrait-back" />
+          <div className="portrait-photo">
+            <Image src="/profile.jpg" alt="Ruthvik Reddy Veerannagari" fill priority
+              sizes="(min-width: 800px) 380px, 65vw" className="object-cover object-top" />
+          </div>
+          <div className="orbit" aria-hidden="true"><i /><i /></div>
+          <figcaption><IconPin className="size-4" /> Hyderabad, India</figcaption>
+        </figure>
       </div>
     </section>
   );
