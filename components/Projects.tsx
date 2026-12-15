@@ -84,15 +84,15 @@ const projects: Project[] = [
     title: "ParkEase",
     repository: "parkease",
     liveUrl: "https://parkease-demo-iota.vercel.app",
-    subtitle: "Real-Time Smart Parking Allocation System",
+    subtitle: "Hyderabad parking simulator with interactive bay routing",
     categories: ["AI/ML", "Web"],
     supervisor: "Mr. Abhinaw Jagtap",
     icon: IconServer,
     tech: ["Computer Vision", "OpenCV", "Concurrency Control"],
     bullets: [
-      "Developed a computer vision-based smart parking system for real-time parking space detection and reservation management.",
+      "The public demo simulates arrivals and departures. Select a free bay to see the route from the entrance.",
       "Implemented concurrency control mechanisms to prevent duplicate reservations and ensure data consistency.",
-      "Designed automated parking allocation and live slot availability monitoring for smart-city applications.",
+      "The 3D tour illustrates proximity-based booking without using live CCTV feeds.",
     ],
   },
   {
@@ -197,7 +197,7 @@ export function Projects() {
   return (
     <section id="projects" className="mx-auto max-w-6xl px-5 md:px-8 py-16">
       <div className="work-heading">
-        <h2>Projects <sup aria-live="polite">{visible.length}</sup></h2>
+        <h2><span className="index-label">01 / </span>Projects <sup aria-live="polite">{visible.length}</sup></h2>
         <input type="search" placeholder="Search projects or tools" aria-label="Search projects or tools"
           value={query} onChange={(event) => setQuery(event.target.value)} />
       </div>
@@ -235,13 +235,9 @@ function ProjectCard({ project: p }: { project: Project }) {
   const toggle = () => setExpanded(!expanded);
   return (
     <article className="work-card">
-      <div className="cover" data-project={p.repository} aria-hidden="true">
-        <div className="sculpture">
-          {Array.from({ length: 17 }, (_, index) => (
-            <i key={index} style={{ transform: `rotate(${index * 8}deg) translateX(26%)` }} />
-          ))}
-        </div>
-        <p.icon className="size-6" />
+      <div className="cover" aria-hidden="true">
+        <div className="art" style={{ backgroundImage: `url(/work/${p.repository}.${p.repository === "parkease" ? "webp" : "svg"})` }} />
+        <small>{p.categories.join(" / ")}</small>
       </div>
       <div className="work-body">
         <h3>
