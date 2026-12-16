@@ -179,7 +179,7 @@ A computer vision-based smart parking system for detecting parking occupancy and
 * Implemented automated allocation and reservation management.
 * Added concurrency control to prevent duplicate bookings.
 
-### Mental Health Detector
+### MoodNest
 
 **Journal Sentiment Analysis Application**
 

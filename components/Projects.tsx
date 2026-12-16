@@ -116,7 +116,7 @@ const projects: Project[] = [
     bullets: ["Combines supervised pretraining with reinforcement learning for resource allocation.", "Compares policies across vehicle densities in simulation."],
   },
   {
-    title: "Mental Health Detector",
+    title: "MoodNest",
     repository: "mental-health-tracker",
     liveUrl: "https://mental-health-tracker-rosy.vercel.app",
     subtitle: "Mood Tracking and Private Journaling",
