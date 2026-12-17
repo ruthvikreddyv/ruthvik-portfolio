@@ -21,10 +21,25 @@ h2{margin:0 0 12px;font-size:21px}footer{font-size:14px;color:#adc1d9}
 #stats b{color:var(--accent);font-size:22px;font-variant-numeric:tabular-nums}
 canvas{cursor:ew-resize}body:has(#link[aria-pressed=true]){background:radial-gradient(ellipse at 75% 20%,#244788,transparent 70%),#070e20;--accent:#a7ceff}
 @media(prefers-reduced-motion:no-preference){@keyframes pop{from{opacity:.3;transform:translateY(8px)}}#stats b{display:inline-block;animation:pop .32s}button{transition:background .28s}}
+
+.rv-bar{width:100%;box-sizing:border-box;background:#0c192c;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px clamp(14px,5vw,92px);font:600 13px/1.2 system-ui,sans-serif;position:relative;z-index:12;letter-spacing:.01em}
+.rv-bar>span{display:inline-flex;align-items:center;gap:10px}
+.rv-bar>span:before{content:"";display:inline-block;width:12px;height:12px;background:#ffce99;border-radius:50% 50% 0 50%;transform:rotate(-45deg)}
+.rv-bar>a{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:8px 17px;border-radius:40px;background:#ffce99;color:#0b141e;font:700 13px/1.25 system-ui,sans-serif;text-decoration:none;transition:background .25s;min-height:32px;box-sizing:border-box}
+.rv-bar>a:hover,.rv-bar>a:focus-visible{background:white;color:#111}
+.rv-bar>a span{transition:translate .25s}.rv-bar>a:hover span{translate:2px -2px}
+@media(max-width:370px){.rv-bar{font-size:12px}.rv-bar>a{padding:8px 12px}}
+
+.city-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.city-tools b{color:var(--accent);margin-right:10px}
+body[data-world="2"]{background:linear-gradient(130deg,#2c1e3a,#4d2534)}
+body[data-world="1"]{background:linear-gradient(130deg,#112643,#093943)}
+body[data-world="2"] canvas{background:radial-gradient(ellipse,#573245,#130e24)}
+@media(max-width:600px){.city-tools{gap:6px}.city-tools button{font-size:12px;padding:10px}.city-tools b{width:100%}}
 </style>
-<main><nav><a href="https://ruthvik-portfolio-gules.vercel.app/#projects">← Portfolio</a><small>Wireless research / V2X</small></nav>
+<div class="rv-bar"><span>Ruthvik Reddy</span><a href="https://ruthvik-portfolio-gules.vercel.app/#projects" target="_blank" rel="noopener noreferrer">Portfolio <span aria-hidden="true">↗</span></a></div><main><nav><a href="https://ruthvik-portfolio-gules.vercel.app/research/gnn-d3qn.html">Explore GNN-D3QN ↗</a><small>Wireless research / V2X</small></nav>
 <h1>GNN-SPN</h1><p>From labelled examples to a policy refined by reinforcement learning.</p>
-<div class="grid"><section><div id="stats"></div><canvas title="Drag horizontally to rotate" width="1440" height="860" aria-label="Illustration of vehicles connected to one another or to a roadside radio tower"></canvas>
+<div class="city-tools"><b>Traffic scenes</b><button aria-pressed="true">Open road</button><button aria-pressed="false">City centre</button><button aria-pressed="false">Rush hour</button></div><div class="grid"><section><div id="stats"></div><canvas title="Drag horizontally to rotate" width="1440" height="860" aria-label="Illustration of vehicles connected to one another or to a roadside radio tower"></canvas>
 <div class="tools"><button id="link" type="button">Show tower links</button><span id="legend">Vehicle to vehicle</span><button id="run">Pause</button></div></section>
 <aside><h2>Explore the network</h2><label>Vehicles <output id="count">12</output><input type="range" id="density" min="6" max="24" step="2" value="12"></label>
 <label>Viewing angle <output id="degrees">26°</output><input type="range" id="angle" min="-45" max="45" value="26"></label>
@@ -34,6 +49,7 @@ canvas{cursor:ew-resize}body:has(#link[aria-pressed=true]){background:radial-gra
 const $=id=>document.getElementById(id), canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 ctx.scale(2,2);
 const color='#ffbd80',notes=["Graph attention combines the state of each link with information from its neighbours.","The policy learns from labelled examples of channel and power choices.","PPO adjusts the policy using feedback from the environment."];
+let world=0;
 let tower=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0,step=0;
 function project(x,y,h=0){
  const a=+$('angle').value*Math.PI/180;
@@ -53,6 +69,17 @@ function box(x,y,w,d,h,c,z=0){
 function draw(){
  ctx.clearRect(0,0,720,430);
  for(let i=-400;i<=400;i+=32){path([[i,-440],[i,440]],null,'#94c3ef16');path([[-460,i],[460,i]],null,'#94c3ef16')}
+ function skyline(side){
+  if(!world)return;
+  for(let k=-4;k<=4;k++){
+   if(k===0)continue;
+   const x=k*54,y=side*(130+Math.abs(k%2)*19),h=20+(Math.abs(k)*31+(side+1)*18)%63;
+   box(x,y,18,18,h,world===2?'#674366':'#316075');
+   box(x,y,15,15,3,world===2?'#fc947a':'#80bfcf',h);
+   for(let j=8;j<h-4;j+=12)for(let dx of [-9,0,9])path([[x+dx-2,y+18,j],[x+dx+2,y+18,j]],null,(j+dx+k)%3?'#fff1b4':'#192a48',2);
+  }
+ }
+ skyline(-1);
  box(0,0,278,97,11,'#2d445a',-11);
  for(let y of [-88,0,88])path([[-278,y],[278,y]],null,y?'#90b4d3':'#f3c27a',2);
  for(let y of [-44,44])for(let x=-270;x<270;x+=30)path([[x,y],[x+16,y]],null,'#e8f1fa77',2);
@@ -78,7 +105,7 @@ function draw(){
  for(let v of [-6,6])dot(x+(y<0?16:-16),y+v,9,1.8,'#fffce0');
  });
 }
-function frame(now){if(!playing)return;t+=Math.min((now-last)/1000,.05);last=now;draw();requestAnimationFrame(frame)}
+function frame(now){if(!playing)return;t+=[1,.76,.4][world]*Math.min((now-last)/1000,.05);last=now;draw();requestAnimationFrame(frame)}
 $('run').textContent=playing?'Pause':'Play';
 $('run').onclick=()=>{playing=!playing;$('run').textContent=playing?'Pause':'Play';if(playing)requestAnimationFrame(frame)};
 $('link').onclick=()=>{tower=!tower;$('link').textContent=tower?'Show vehicle links':'Show tower links';$('legend').textContent=tower?'Vehicle to infrastructure':'Vehicle to vehicle';draw()};
@@ -101,5 +128,12 @@ canvas.onpointermove=e=>{
  $('angle').value=drag[1]+90*(e.clientX-drag[0])/canvas.clientWidth;
  $('angle').oninput();
 };
+const scenes=document.querySelectorAll('.city-tools button');
+scenes.forEach((btn,i)=>btn.onclick=()=>{
+ world=i;document.body.dataset.world=i;
+ scenes.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ $('density').value=[12,16,24][i];$('angle').value=[26,-18,9][i];
+ $('angle').oninput();$('density').oninput();report();
+});
 report();draw();if(playing)requestAnimationFrame(frame)
 </script></html>

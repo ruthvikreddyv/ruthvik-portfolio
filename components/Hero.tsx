@@ -19,6 +19,7 @@ export function Hero() {
           </p>
           <div className="intro-actions">
             <a href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+            <a href="#directory">Live sites ↗</a>
             <a href="/Ruthvik_Resume.pdf" download><IconDownload className="size-4" /> Résumé</a>
           </div>
           <div className="intro-social">
