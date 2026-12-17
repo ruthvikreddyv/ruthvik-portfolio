@@ -345,3 +345,29 @@ main::before {content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;b
  .work-filter button:hover,.work-links a:hover {translate:0 -3px}
 }
 @keyframes folio-sky {to{background-position:100% 100%}}
+
+.showcase{margin:0 0 2.5rem;padding:clamp(22px,4vw,52px);border-radius:24px;overflow:hidden;position:relative;isolation:isolate;touch-action:pan-y pinch-zoom}
+.showcase:before{content:"";position:absolute;inset:-15%;background:radial-gradient(circle at 73% 50%,currentColor,transparent 44%);opacity:.36;z-index:-1}
+.show-frame{display:grid;grid-template-columns:1fr 1.22fr;align-items:center;gap:5%;min-height:245px}
+.show-frame small,.show-controls{font:600 .8rem var(--font-mono),monospace;text-transform:uppercase;letter-spacing:.08em}
+.show-title{display:block;color:white;font:650 clamp(2rem,4.2vw,4.25rem)/1 var(--font-display),sans-serif;letter-spacing:-.055em;margin:16px 0;overflow-wrap:anywhere}
+.show-title:hover{color:inherit;text-decoration:underline;text-decoration-thickness:2px}
+.show-frame p{color:#f5f5fa;max-width:34ch}
+.show-image{position:relative;background-size:cover;background-position:center;aspect-ratio:1.9;border-radius:14px;box-shadow:0 2px 0 #fff8,0 7px 0 #0005,0 25px 60px #0006;transform:perspective(850px) rotateY(-11deg) rotateZ(3deg);border:1px solid #ffffff55}
+.show-image i{position:absolute;width:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 20%,white,currentColor 35%,#000b);box-shadow:0 14px 25px #0006;left:-4%;top:-6%}
+.show-image i:nth-child(2){left:89%;top:81%;width:16%;animation-delay:-2s}
+.show-image i:last-child{left:65%;top:-13%;width:5%;animation-delay:-1s}
+.show-controls{display:flex;align-items:center;gap:16px;margin-top:22px}
+.show-controls button{border:1px solid;border-radius:50%;font-size:22px;width:46px;height:46px;cursor:pointer}
+.show-controls button:hover{background:#ffffff26}
+.show-controls div{flex:1;height:3px;background:#ffffff30}
+.show-controls b{display:block;height:100%}
+@media(max-width:760px){.show-frame{grid-template-columns:1fr;gap:26px;min-height:0}.show-image{margin:0 5% 10px}.show-frame>div:first-child{min-height:165px}}
+@media(prefers-reduced-motion:no-preference){
+.showcase,.show-controls b{transition:background-color .65s,color .55s,width .5s}
+.show-image i{animation:drift 2.6s infinite alternate ease-in-out}
+.show-frame{animation:folio-enter .55s ease-out}
+.show-image{animation:folio-reveal .75s cubic-bezier(.2,.8,.3,1)}
+@keyframes folio-enter{from{opacity:.3;translate:20px 0}}
+@keyframes folio-reveal{from{clip-path:ellipse(0% 50% at 0 50%);rotate:-6deg}to{clip-path:ellipse(150% 170% at 0 50%)}}
+}

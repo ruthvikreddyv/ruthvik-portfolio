@@ -16,10 +16,15 @@ label{display:block;margin:20px 0 0}input{width:100%;accent-color:var(--accent)}
 .steps{justify-content:flex-start;gap:7px;margin:17px 0}.steps button{padding:10px}
 h2{margin:0 0 12px;font-size:21px}footer{font-size:14px;color:#adc1d9}
 @media(max-width:840px){.grid{grid-template-columns:1fr}.tools{padding:15px}main{padding-top:19px}}
+
+#stats{display:flex;gap:14px;padding:15px 22px;background:#ffffff07;flex-wrap:wrap;justify-content:space-between;font:600 14px system-ui}
+#stats b{color:var(--accent);font-size:22px;font-variant-numeric:tabular-nums}
+canvas{cursor:ew-resize}body:has(#link[aria-pressed=true]){background:radial-gradient(ellipse at 75% 20%,#244788,transparent 70%),#070e20;--accent:#a7ceff}
+@media(prefers-reduced-motion:no-preference){@keyframes pop{from{opacity:.3;transform:translateY(8px)}}#stats b{display:inline-block;animation:pop .32s}button{transition:background .28s}}
 </style>
 <main><nav><a href="https://ruthvik-portfolio-gules.vercel.app/#projects">← Portfolio</a><small>Wireless research / V2X</small></nav>
 <h1>GNN-SPN</h1><p>From labelled examples to a policy refined by reinforcement learning.</p>
-<div class="grid"><section><canvas width="1440" height="860" aria-label="Illustration of vehicles connected to one another or to a roadside radio tower"></canvas>
+<div class="grid"><section><div id="stats"></div><canvas title="Drag horizontally to rotate" width="1440" height="860" aria-label="Illustration of vehicles connected to one another or to a roadside radio tower"></canvas>
 <div class="tools"><button id="link" type="button">Show tower links</button><span id="legend">Vehicle to vehicle</span><button id="run">Pause</button></div></section>
 <aside><h2>Explore the network</h2><label>Vehicles <output id="count">12</output><input type="range" id="density" min="6" max="24" step="2" value="12"></label>
 <label>Viewing angle <output id="degrees">26°</output><input type="range" id="angle" min="-45" max="45" value="26"></label>
@@ -81,5 +86,20 @@ $('density').oninput=()=>{$('count').value=$('density').value;draw()};
 $('angle').oninput=()=>{$('degrees').value=$('angle').value+'°';draw()};
 const buttons=document.querySelectorAll('.steps button');
 buttons.forEach((button,i)=>button.onclick=()=>{step=i;buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));$('explain').textContent=notes[i];draw()});
-$('run').textContent=playing?'Pause':'Play';draw();if(playing)requestAnimationFrame(frame)
+$('run').textContent=playing?'Pause':'Play';function report(){
+ const n=Number($('density').value);
+ $('link').setAttribute('aria-pressed',String(tower));
+ $('stats').innerHTML='<span><b>'+n+'</b> vehicles</span><span><b>'+(tower?n:n/2)+'</b> links</span><span><b>'+(tower?1:0)+'</b> active towers</span>';
+}
+$('link').addEventListener('click',report);
+$('density').addEventListener('input',report);
+let drag=null;
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,Number($('angle').value)]};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.onpointermove=e=>{
+ if(!drag||!canvas.hasPointerCapture(e.pointerId))return;
+ $('angle').value=drag[1]+90*(e.clientX-drag[0])/canvas.clientWidth;
+ $('angle').oninput();
+};
+report();draw();if(playing)requestAnimationFrame(frame)
 </script></html>

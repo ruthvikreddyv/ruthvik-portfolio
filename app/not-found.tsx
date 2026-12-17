@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Missing(){return <main className="min-h-screen bg-paper text-ink px-8 py-32"><small>404 / Ruthvik Reddy</small><h1 className="text-4xl my-6">This page has moved or is missing.</h1><Link className="underline" href="/#projects">Browse my projects →</Link></main>}

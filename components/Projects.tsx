@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { SVGProps, ReactElement } from "react";
 import { IconGithub, IconArrowUpRight } from "@/components/icons";
 import {
@@ -232,6 +232,7 @@ export function Projects() {
           }}>Clear all filters</button>
         </div>
       )}
+      <Spotlight key={active+query+String(liveOnly)} items={visible.filter(p=>p.liveUrl && p.repository!=="ruthvik-portfolio")} />
       <div className="work-grid">
         {visible.map((p) => <ProjectCard key={p.repository} project={p} />)}
       </div>
@@ -293,4 +294,34 @@ function ProjectCard({ project: p }: { project: Project }) {
       </div>
     </article>
   );
+}
+
+const colors:Record<string,string[]>={
+ "archviz-xr":["#191552","#88fff3"],educhain:["#071738","#70caff"],parkease:["#102e31","#d8ff60"],
+ "mental-health-tracker":["#4f285d","#ffdab6"],"field-to-family":["#10352e","#ffd36c"],
+ "gnn-spn":["#3e154d","#f7bbff"],"gnn-d3qn":["#0a284a","#72f1ce"],lendfundz:["#0a2032","#ffda85"],
+ "seva-pravaham":["#123633","#ffbb79"],"photo-sharing-platform":["#33122c","#ffa6ca"],"opollo-medical":["#083534","#81ffd0"]
+};
+function Spotlight({items}:{items:Project[]}){
+ const [index,setIndex]=useState(0);
+ const touch=useRef<[number,number]|null>(null);
+ if(!items.length)return null;
+ const p=items[index%items.length];
+ const [base,accent]=colors[p.repository]||["#241622","#ffd0d0"];
+ const change=(d:number)=>setIndex(i=>(i+d+items.length)%items.length);
+ return <div role="region" aria-label="Featured live projects" className="showcase" style={{backgroundColor:base,color:accent}}
+ onTouchStart={e=>{touch.current=[e.touches[0].clientX,e.touches[0].clientY]}}
+ onTouchEnd={e=>{const a=touch.current;if(!a)return;touch.current=null;
+ const dx=e.changedTouches[0].clientX-a[0],dy=e.changedTouches[0].clientY-a[1];
+ if(Math.abs(dx)>Math.max(50,Math.abs(dy)*1.6))change(dx<0?1:-1)}}>
+ <div className="show-frame" key={p.repository}>
+ <div aria-live="polite" aria-atomic="true"><small>{p.categories.join(" / ")}</small>
+ <a className="show-title" href={p.liveUrl} target="_blank" rel="noopener noreferrer">{p.title} ↗</a>
+ <p>{p.subtitle}</p></div>
+ <div className="show-image" aria-hidden="true" style={{backgroundImage:"url(/work/"+p.repository+(p.repository==="parkease"?".webp":".svg")+")"}}><i/><i/><i/></div></div>
+ {items.length>1&&<div className="show-controls"><button aria-label="Previous project" onClick={()=>change(-1)}>←</button>
+ <span>{String(index+1).padStart(2,"0")} / {items.length}</span>
+ <button aria-label="Next project" onClick={()=>change(1)}>→</button>
+ <div><b style={{width:(index+1)*100/items.length+"%",background:accent}}/></div></div>}
+ </div>
 }
