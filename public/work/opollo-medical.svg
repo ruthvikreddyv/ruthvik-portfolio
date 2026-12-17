@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400">
+<defs><radialGradient id="sky"><stop stop-color="#14897d"/><stop offset="1" stop-color="#032834"/></radialGradient><linearGradient id="case" x2=".35" y2="1"><stop stop-color="#94ffdd"/><stop offset="1" stop-color="#16b596"/></linearGradient></defs>
+<rect width="760" height="400" fill="url(#sky)"/>
+<g fill="none" stroke="#b3ffea" opacity=".2" transform="rotate(-12 380 200)"><ellipse cx="380" cy="200" rx="342" ry="115"/><ellipse cx="380" cy="200" rx="308" ry="87"/></g>
+<ellipse cx="382" cy="340" rx="141" ry="18" fill="#00212b" opacity=".6"/>
+<g transform="translate(233 145) skewY(-10)">
+<path d="M24 0l50-27h210q21 0 21 22v140q0 21-19 30l-47 23Z" fill="#087365"/>
+<path d="M12 4l59-32h210q14 0 21 10l-50 32Z" fill="#c3ffed"/>
+<path d="M99 1v-37q0-14 14-14h68q14 0 14 14V0" stroke="#ffcd74" stroke-width="17" fill="none"/>
+<rect y="2" width="261" height="192" rx="25" fill="url(#case)" stroke="#c2ffea" stroke-width="3"/>
+<path id="plus" fill="#048571" d="M111 49h39v34h34v39h-34v34h-39v-34H77V83h34z"/>
+<use href="#plus" transform="translate(0 -7)" style="filter:brightness(5)"/>
+</g><g fill="#ffcd74"><circle cx="115" cy="286" r="9"/><circle cx="642" cy="105" r="7"/></g></svg>

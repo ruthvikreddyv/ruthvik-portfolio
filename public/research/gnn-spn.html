@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNN-SPN · V2X link explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#f6f9ff;background:radial-gradient(ellipse at 15% 50%,#183953,transparent 60%),#080f1e;min-height:100vh;--accent:#ffbd80}
+main{width:min(1140px,91%);margin:auto;padding:36px 0}
+nav,.tools,.steps{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a,small,output{color:var(--accent)}small{letter-spacing:.13em;text-transform:uppercase}
+h1{letter-spacing:-.055em;font-size:clamp(42px,6vw,83px);line-height:1;margin:36px 0 10px}
+p{color:#c0cee3;max-width:68ch;margin-top:8px}
+.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:22px;margin:28px 0}
+section,aside{min-width:0;border-radius:24px;border:1px solid #ffffff23;background:#0c182bed;box-shadow:0 6px #070d18,0 18px 54px #0311267a;overflow:hidden}
+aside,.tools{padding:22px}canvas{width:100%;display:block;aspect-ratio:720/430;background:radial-gradient(ellipse,#204056,transparent 80%);touch-action:pan-y}
+button{cursor:pointer;font:600 14px system-ui;border:1px solid #688094;border-radius:28px;background:#17263a;color:inherit;padding:11px 16px}
+button[aria-pressed=true],button:hover{background:var(--accent);color:#091725}button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:4px}
+label{display:block;margin:20px 0 0}input{width:100%;accent-color:var(--accent)}output{float:right}
+.steps{justify-content:flex-start;gap:7px;margin:17px 0}.steps button{padding:10px}
+h2{margin:0 0 12px;font-size:21px}footer{font-size:14px;color:#adc1d9}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.tools{padding:15px}main{padding-top:19px}}
+</style>
+<main><nav><a href="https://ruthvik-portfolio-gules.vercel.app/#projects">← Portfolio</a><small>Wireless research / V2X</small></nav>
+<h1>GNN-SPN</h1><p>From labelled examples to a policy refined by reinforcement learning.</p>
+<div class="grid"><section><canvas width="1440" height="860" aria-label="Illustration of vehicles connected to one another or to a roadside radio tower"></canvas>
+<div class="tools"><button id="link" type="button">Show tower links</button><span id="legend">Vehicle to vehicle</span><button id="run">Pause</button></div></section>
+<aside><h2>Explore the network</h2><label>Vehicles <output id="count">12</output><input type="range" id="density" min="6" max="24" step="2" value="12"></label>
+<label>Viewing angle <output id="degrees">26°</output><input type="range" id="angle" min="-45" max="45" value="26"></label>
+<div class="steps"><button aria-pressed="true">Encode</button><button aria-pressed="false">Pretrain</button><button aria-pressed="false">Refine</button></div><p id="explain" aria-live="polite">Graph attention combines the state of each link with information from its neighbours.</p></aside></div>
+<footer>Concept illustration only. Vehicle positions and links are illustrative. No model runs here and no performance measurements are shown.</footer></main>
+<script>
+const $=id=>document.getElementById(id), canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+ctx.scale(2,2);
+const color='#ffbd80',notes=["Graph attention combines the state of each link with information from its neighbours.","The policy learns from labelled examples of channel and power choices.","PPO adjusts the policy using feedback from the environment."];
+let tower=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0,step=0;
+function project(x,y,h=0){
+ const a=+$('angle').value*Math.PI/180;
+ return [360+x*Math.cos(a)-y*Math.sin(a),222+(y*Math.cos(a)+x*Math.sin(a))*.58-h];
+}
+function path(points,fill,stroke,width=1){
+ ctx.beginPath();points.forEach((v,i)=>ctx[i?'lineTo':'moveTo'](...project(...v)));
+ if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+ if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+}
+function dot(x,y,h,r,c){ctx.beginPath();ctx.arc(...project(x,y,h),r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function box(x,y,w,d,h,c,z=0){
+ const a=[[x-w,y-d,z],[x+w,y-d,z],[x+w,y+d,z],[x-w,y+d,z]],b=a.map(p=>[p[0],p[1],p[2]+h]);
+ for(let i of [+$('angle').value>=0?1:3,2]){let j=(i+1)%4;path([a[i],a[j],b[j],b[i]],c);path([a[i],a[j],b[j],b[i]],i===2?'#00132655':'#00132688')}
+ path(b,c);
+}
+function draw(){
+ ctx.clearRect(0,0,720,430);
+ for(let i=-400;i<=400;i+=32){path([[i,-440],[i,440]],null,'#94c3ef16');path([[-460,i],[460,i]],null,'#94c3ef16')}
+ box(0,0,278,97,11,'#2d445a',-11);
+ for(let y of [-88,0,88])path([[-278,y],[278,y]],null,y?'#90b4d3':'#f3c27a',2);
+ for(let y of [-44,44])for(let x=-270;x<270;x+=30)path([[x,y],[x+16,y]],null,'#e8f1fa77',2);
+ const tx=0,ty=-134;
+ box(tx,ty,16,15,7,'#82a5be');
+ for(let i of [-12,12])path([[i,ty,7],[0,ty,84]],null,'#99bbda',3);
+ dot(0,ty,84,6,color);
+ const n=+$('density').value,cars=[];
+ for(let i=0;i<n;i++){
+ const row=i%4,cols=Math.ceil((n-row)/4),dir=row<2?1:-1;
+ const x=dir*((Math.floor(i/4)*510/cols+row*43+t*(18+row*3))%510-255);
+ cars.push([x,row*44-66,16]);
+ }
+ const pairs=[];
+ for(let i=0;i<n;i+=tower?1:2)pairs.push([cars[i],tower?[0,ty,84]:cars[i+1]]);
+ for(let [a,b] of pairs){
+ const c=tower?'#98cfff':color;
+ path([a,b],null,c+'aa',1.6);
+ const f=(t*.65)%1;dot(...a.map((x,k)=>x+(b[k]-x)*f),step+2,c);
+ }
+ cars.sort((a,b)=>project(...a)[1]-project(...b)[1]).forEach(([x,y])=>{
+ box(x,y,17,9,9,y<0?color:'#86bfff');box(x,y,9,7,6,'#426584',9);
+ for(let v of [-6,6])dot(x+(y<0?16:-16),y+v,9,1.8,'#fffce0');
+ });
+}
+function frame(now){if(!playing)return;t+=Math.min((now-last)/1000,.05);last=now;draw();requestAnimationFrame(frame)}
+$('run').textContent=playing?'Pause':'Play';
+$('run').onclick=()=>{playing=!playing;$('run').textContent=playing?'Pause':'Play';if(playing)requestAnimationFrame(frame)};
+$('link').onclick=()=>{tower=!tower;$('link').textContent=tower?'Show vehicle links':'Show tower links';$('legend').textContent=tower?'Vehicle to infrastructure':'Vehicle to vehicle';draw()};
+$('density').oninput=()=>{$('count').value=$('density').value;draw()};
+$('angle').oninput=()=>{$('degrees').value=$('angle').value+'°';draw()};
+const buttons=document.querySelectorAll('.steps button');
+buttons.forEach((button,i)=>button.onclick=()=>{step=i;buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));$('explain').textContent=notes[i];draw()});
+$('run').textContent=playing?'Pause':'Play';draw();if(playing)requestAnimationFrame(frame)
+</script></html>

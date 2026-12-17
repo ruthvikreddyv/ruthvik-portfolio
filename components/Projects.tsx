@@ -60,6 +60,7 @@ const projects: Project[] = [
   {
     title: "GNN-D3QN",
     repository: "gnn-d3qn",
+    liveUrl: "/research/gnn-d3qn.html",
     privateSource: true,
     subtitle: "Deep Reinforcement Learning for C-V2X",
     categories: ["Wireless", "AI/ML"],
@@ -108,6 +109,7 @@ const projects: Project[] = [
   {
     title: "GNN-SPN",
     repository: "gnn-spn",
+    liveUrl: "/research/gnn-spn.html",
     subtitle: "Graph-Based Resource Allocation in V2X Networks",
     categories: ["Wireless", "AI/ML"],
     supervisor: "Prof. Rajarshi Mahapatra",
@@ -145,6 +147,16 @@ const projects: Project[] = [
       "Built scalable backend services using Django and PostgreSQL with REST APIs for seamless frontend integration.",
       "Implemented OTP-based authentication, role-based access control, and secure session management for financial applications.",
     ],
+  },
+  {
+    title: "Opollo Medical and General Stores",
+    repository: "opollo-medical",
+    liveUrl: "https://opollo-medical-vantimamidi.vercel.app",
+    subtitle: "Local catalogue and delivery enquiries",
+    categories: ["Web"],
+    icon: IconServer,
+    tech: ["JavaScript", "CSS"],
+    bullets: ["Browse the store catalogue, build a list and ask the pharmacy about local delivery."],
   },
   {
     title: "Field to Family",
@@ -234,7 +246,20 @@ function ProjectCard({ project: p }: { project: Project }) {
   const panel = p.repository + "-details";
   const toggle = () => setExpanded(!expanded);
   return (
-    <article className="work-card">
+    <article className="work-card"
+      onPointerMove={(event) => {
+        if (event.pointerType !== "mouse") return;
+        const card = event.currentTarget;
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty("--yaw", (x * 10 - 5) + "deg");
+        card.style.setProperty("--pitch", (3 - y * 6) + "deg");
+        card.style.setProperty("--light", (x * 100) + "%");
+      }}
+      onPointerLeave={({currentTarget}) => {
+        for (const key of ["--yaw", "--pitch", "--light"]) currentTarget.style.removeProperty(key);
+      }}>
       <div className="cover" aria-hidden="true">
         <div className="art" style={{ backgroundImage: `url(/work/${p.repository}.${p.repository === "parkease" ? "webp" : "svg"})` }} />
         <small>{p.categories.join(" / ")}</small>
