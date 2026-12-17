@@ -371,3 +371,7 @@ main::before {content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;b
 @keyframes folio-enter{from{opacity:.3;translate:20px 0}}
 @keyframes folio-reveal{from{clip-path:ellipse(0% 50% at 0 50%);rotate:-6deg}to{clip-path:ellipse(150% 170% at 0 50%)}}
 }
+
+.show-image{display:block}
+@media(min-width:761px){.show-image{margin:12px 5% 12px 2%}}
+@media(prefers-reduced-motion:no-preference){.show-image{transition:transform .42s}.show-image:hover{transform:perspective(850px) rotateY(-3deg) rotateZ(0) scale(1.025)}}

@@ -89,7 +89,7 @@ buttons.forEach((button,i)=>button.onclick=()=>{step=i;buttons.forEach((el,k)=>e
 $('run').textContent=playing?'Pause':'Play';function report(){
  const n=Number($('density').value);
  $('link').setAttribute('aria-pressed',String(tower));
- $('stats').innerHTML='<span><b>'+n+'</b> vehicles</span><span><b>'+(tower?n:n/2)+'</b> links</span><span><b>'+(tower?1:0)+'</b> active towers</span>';
+ $('stats').innerHTML='<span><b>'+n+'</b> vehicles</span><span><b>'+(tower?n:n/2)+'</b> links</span><span><b>'+(tower?'1</b> active tower':'0</b> active towers')+'</span>';
 }
 $('link').addEventListener('click',report);
 $('density').addEventListener('input',report);

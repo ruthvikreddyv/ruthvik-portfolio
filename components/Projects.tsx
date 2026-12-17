@@ -318,7 +318,7 @@ function Spotlight({items}:{items:Project[]}){
  <div aria-live="polite" aria-atomic="true"><small>{p.categories.join(" / ")}</small>
  <a className="show-title" href={p.liveUrl} target="_blank" rel="noopener noreferrer">{p.title} ↗</a>
  <p>{p.subtitle}</p></div>
- <div className="show-image" aria-hidden="true" style={{backgroundImage:"url(/work/"+p.repository+(p.repository==="parkease"?".webp":".svg")+")"}}><i/><i/><i/></div></div>
+ <a href={p.liveUrl} tabIndex={-1} aria-label={"Open "+p.title} target="_blank" rel="noopener noreferrer" className="show-image" style={{backgroundImage:"url(/work/"+p.repository+(p.repository==="parkease"?".webp":".svg")+")"}}><i/><i/><i/></a></div>
  {items.length>1&&<div className="show-controls"><button aria-label="Previous project" onClick={()=>change(-1)}>←</button>
  <span>{String(index+1).padStart(2,"0")} / {items.length}</span>
  <button aria-label="Next project" onClick={()=>change(1)}>→</button>
