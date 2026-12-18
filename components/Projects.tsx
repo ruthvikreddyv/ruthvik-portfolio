@@ -181,16 +181,6 @@ const projects: Project[] = [
       "Evaluated classification and anomaly detection with overlapping signals and interference.",
     ],
   },
-  {
-    title: "Ruthvik Portfolio",
-    repository: "ruthvik-portfolio",
-    liveUrl: "https://ruthvik-portfolio-gules.vercel.app",
-    subtitle: "Research and Software Engineering Portfolio",
-    categories: ["Web"],
-    icon: IconServer,
-    tech: ["Next.js","TypeScript"],
-    bullets: ["Brings together my research papers, project demos, experience, CV, and résumé."],
-  },
 ];
 
 const filters: Category[] = ["All", "AI/ML", "Wireless", "Blockchain", "XR", "Web"];
@@ -232,17 +222,7 @@ export function Projects() {
           }}>Clear all filters</button>
         </div>
       )}
-      <div id="directory" className="directory">
-        <div><strong>Live sites</strong><span>Open a project ↗</span></div>
-        <div>{visible.filter(p=>p.liveUrl&&p.repository!=="ruthvik-portfolio").map(p=>
-          <a href={p.liveUrl} key={p.repository} target="_blank" rel="noopener noreferrer"
-             style={{backgroundColor:colors[p.repository]?.[0]??"#19222d",color:colors[p.repository]?.[1]??"white"}}>
-            <p.icon className="size-5"/><span>{p.title}</span><span aria-hidden="true">↗</span>
-          </a>)}
-          {!visible.some(p=>p.liveUrl&&p.repository!=="ruthvik-portfolio")&&<span>No live sites match these filters.</span>}
-        </div>
-      </div>
-      <Spotlight key={active+query+String(liveOnly)} items={visible.filter(p=>p.liveUrl && p.repository!=="ruthvik-portfolio")} />
+      <Spotlight key={active+query+String(liveOnly)} items={visible.filter(p=>p.liveUrl)} />
       <div className="work-grid">
         {visible.map((p) => <ProjectCard key={p.repository} project={p} />)}
       </div>

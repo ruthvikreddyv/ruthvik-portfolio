@@ -1,3 +1,4 @@
+import { PointerTrail } from "@/components/PointerTrail";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
@@ -16,6 +17,7 @@ import { Footer } from "@/components/Footer";
 export default function Home() {
   return (
     <>
+      <PointerTrail />
       <Navbar />
       <main className="bg-paper text-ink">
         <Hero />
