@@ -40,21 +40,21 @@ const projects: Project[] = [
     tech: ["Python", "Django", "PostgreSQL", "REST API", "OTP Auth"],
     bullets: [
       "I built Django APIs for loan applications, approvals and repayments, with PostgreSQL storing the records.",
-      "The public calculator shows how changes in the interest rate or term affect monthly payments and total interest."
+      "The site compares loan payments, investments and credit card costs. Passkey accounts let visitors save guides."
     ],
   },
   {
     title: "ParkEase",
     repository: "parkease",
     liveUrl: "https://parkease-demo-iota.vercel.app",
-    subtitle: "Parking availability and reservations in Hyderabad",
+    subtitle: "Interactive parking routes, proximity controls and arrival timers",
     categories: ["AI/ML", "Web"],
     supervisor: "Mr. Abhinaw Jagtap",
     icon: IconServer,
     tech: ["Python", "Computer Vision", "OpenCV", "Concurrency Control"],
     bullets: [
       "I used OpenCV to detect occupied spaces and added checks to prevent two drivers from reserving the same bay.",
-      "The demo simulates arrivals and departures. Pick a free space to see the route from the entrance."
+      "Choose a bay, move within 100 metres in the simulator and watch the car park. Undo a manoeuvre or simulate departure."
     ],
   },
   {
@@ -198,10 +198,12 @@ export function Projects() {
   const [active, setActive] = useState<Category>("All");
   const [query, setQuery] = useState("");
   const [liveOnly, setLiveOnly] = useState(false);
+  const [pins,setPins]=useState<string[]>([]);
+  const [pinsOnly,setPinsOnly]=useState(false);
   const visible = projects.filter((project) => {
     const searchable = [project.title, project.subtitle, ...project.tech, ...project.categories];
     return (active === "All" || project.categories.includes(active))
-      && (!liveOnly || project.liveUrl)
+      && (!pinsOnly || pins.includes(project.repository)) && (!liveOnly || project.liveUrl)
       && searchable.join(" ").toLowerCase().includes(query.trim().toLowerCase());
   });
 
@@ -218,6 +220,7 @@ export function Projects() {
             {filter}
           </button>
         ))}
+        <button aria-pressed={pinsOnly} onClick={()=>setPinsOnly(v=>!v)}>Shortlist ({pins.length})</button>
         <label><input type="checkbox" checked={liveOnly}
           onChange={(event) => setLiveOnly(event.target.checked)} /> Live demos only</label>
       </div>
@@ -227,19 +230,19 @@ export function Projects() {
           <button className="mt-3 underline text-teal" onClick={() => {
             setActive("All");
             setQuery("");
-            setLiveOnly(false);
+            setLiveOnly(false);setPinsOnly(false);
           }}>Clear all filters</button>
         </div>
       )}
       <Spotlight key={active+query+String(liveOnly)} items={visible.filter(p=>p.liveUrl)} />
       <div className="work-grid">
-        {visible.map((p) => <ProjectCard key={p.repository} project={p} />)}
+        {visible.map((p) => <ProjectCard key={p.repository} project={p} pinned={pins.includes(p.repository)} onPin={()=>setPins(prev=>prev.includes(p.repository)?prev.filter(k=>k!==p.repository):[...prev,p.repository])} />)}
       </div>
     </section>
   );
 }
 
-function ProjectCard({ project: p }: { project: Project }) {
+function ProjectCard({ project: p, pinned, onPin }: { project: Project; pinned:boolean; onPin:()=>void }) {
   const [expanded, setExpanded] = useState(false);
   const source = p.privateSource ? undefined : `https://github.com/ruthvikreddyv/${p.repository}`;
   const destination = p.liveUrl ?? source;
@@ -283,7 +286,7 @@ function ProjectCard({ project: p }: { project: Project }) {
           {p.badge && <a href="#publications">{p.badge}</a>}
           <p>{p.tech.join(" · ")}</p>
         </div>
-        <div className="work-links">
+        <div className="work-links" style={{flexWrap:"wrap"}}><button aria-pressed={pinned} onClick={onPin} aria-label={"Shortlist "+p.title}>{pinned?"★ Saved":"☆ Save"}</button>
           {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">Live demo <IconArrowUpRight className="size-4" /></a>}
           {source && <a href={source} target="_blank" rel="noopener noreferrer"><IconGithub className="size-4" /> Code</a>}
           <button onClick={toggle} aria-expanded={expanded} aria-controls={panel}>

@@ -51,7 +51,9 @@ a.rr-orbit:is(:hover,:focus-visible)::before { opacity:1; transform:translate(0,
 </style>
 <a class="rr-orbit" aria-label="RR — Portfolio" href="https://ruthvik-portfolio-gules.vercel.app/#projects" target="_blank" rel="noopener noreferrer">RR</a><main><nav><a href="https://ruthvik-portfolio-gules.vercel.app/research/gnn-d3qn.html">Explore GNN-D3QN ↗</a><small>Wireless research / V2X</small></nav>
 <h1>GNN-SPN</h1><p>From labelled examples to a policy refined by reinforcement learning.</p>
-<div class="city-tools"><b>Traffic scenes</b><button aria-pressed="true">Open road</button><button aria-pressed="false">City centre</button><button aria-pressed="false">Rush hour</button></div><div class="grid"><section><div id="stats"></div><canvas title="Drag horizontally to rotate" width="1440" height="860" aria-label="Illustration of vehicles connected to one another or to a roadside radio tower"></canvas>
+<div class="city-tools"><b>Traffic scenes</b><button aria-pressed="true">Open road</button><button aria-pressed="false">City centre</button><button aria-pressed="false">Rush hour</button></div><style>.snapshot{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 18px;margin:14px 0;border:1px solid #ffffff26;background:#ffffff0b;border-radius:18px;font-size:14px}.snapshot span{flex:1;min-width:160px}.snapshot button:disabled{opacity:.45;pointer-events:none}.snapshot strong{color:var(--accent)}.snapshot output{float:none}</style>
+<div class="snapshot"><button id="pinScenario">Pin scene</button><span id="comparison" role="status">Pin a scene, then change traffic or link type to compare.</span><button id="restoreScenario" disabled>Restore</button></div>
+<div class="grid"><section><div id="stats"></div><canvas title="Drag horizontally to rotate" width="1440" height="860" aria-label="Illustration of vehicles connected to one another or to a roadside radio tower"></canvas>
 <div class="tools"><button id="link" type="button">Show tower links</button><span id="legend">Vehicle to vehicle</span><button id="run">Pause</button></div></section>
 <aside><h2>Explore the network</h2><label>Vehicles <output id="count">12</output><input type="range" id="density" min="6" max="24" step="2" value="12"></label>
 <label>Viewing angle <output id="degrees">26°</output><input type="range" id="angle" min="-45" max="45" value="26"></label>
@@ -125,7 +127,26 @@ $('density').oninput=()=>{$('count').value=$('density').value;draw()};
 $('angle').oninput=()=>{$('degrees').value=$('angle').value+'°';draw()};
 const buttons=document.querySelectorAll('.steps button');
 buttons.forEach((button,i)=>button.onclick=()=>{step=i;buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));$('explain').textContent=notes[i];draw()});
-$('run').textContent=playing?'Pause':'Play';function report(){
+$('run').textContent=playing?'Pause':'Play';let baseline;
+function scenarioState(){
+ const vehicles=Number($('density').value);
+ return {world,tower,vehicles,links:tower?vehicles:vehicles/2,angle:$('angle').value};
+}
+$('pinScenario').onclick=()=>{
+ baseline=scenarioState();$('restoreScenario').disabled=false;$('pinScenario').textContent='Replace pin';report();
+};
+$('restoreScenario').onclick=()=>{
+ if(!baseline)return;
+ scenes[baseline.world].click();
+ if(tower!==baseline.tower)$('link').click();
+ $('density').value=baseline.vehicles;$('density').oninput();
+ $('angle').value=baseline.angle;$('angle').oninput();report();
+};
+function report(){
+ if(baseline){
+   const s=scenarioState(),delta=n=>n>0?'+'+n:String(n);
+   $('comparison').textContent='Pinned '+baseline.vehicles+' vehicles · '+baseline.links+' links  /  Change '+delta(s.vehicles-baseline.vehicles)+' vehicles · '+delta(s.links-baseline.links)+' links';
+ }
  const n=Number($('density').value);
  $('link').setAttribute('aria-pressed',String(tower));
  $('stats').innerHTML='<span><b>'+n+'</b> vehicles</span><span><b>'+(tower?n:n/2)+'</b> links</span><span><b>'+(tower?'1</b> active tower':'0</b> active towers')+'</span>';
