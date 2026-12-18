@@ -22,13 +22,13 @@ h2{margin:0 0 12px;font-size:21px}footer{font-size:14px;color:#adc1d9}
 canvas{cursor:ew-resize}body:has(#link[aria-pressed=true]){background:radial-gradient(ellipse at 75% 20%,#244788,transparent 70%),#070e20;--accent:#a7ceff}
 @media(prefers-reduced-motion:no-preference){@keyframes pop{from{opacity:.3;transform:translateY(8px)}}#stats b{display:inline-block;animation:pop .32s}button{transition:background .28s}}
 
-.rv-bar{width:100%;box-sizing:border-box;background:#0c192c;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px clamp(14px,5vw,92px);font:600 13px/1.2 system-ui,sans-serif;position:relative;z-index:12;letter-spacing:.01em}
-.rv-bar>span{display:inline-flex;align-items:center;gap:10px}
-.rv-bar>span:before{content:"";display:inline-block;width:12px;height:12px;background:#ffce99;border-radius:50% 50% 0 50%;transform:rotate(-45deg)}
-.rv-bar>a{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:8px 17px;border-radius:40px;background:#ffce99;color:#0b141e;font:700 13px/1.25 system-ui,sans-serif;text-decoration:none;transition:background .25s;min-height:32px;box-sizing:border-box}
-.rv-bar>a:hover,.rv-bar>a:focus-visible{background:white;color:#111}
-.rv-bar>a span{transition:translate .25s}.rv-bar>a:hover span{translate:2px -2px}
-@media(max-width:370px){.rv-bar{font-size:12px}.rv-bar>a{padding:8px 12px}}
+
+
+
+
+
+
+
 
 .city-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
 .city-tools b{color:var(--accent);margin-right:10px}
@@ -37,7 +37,19 @@ body[data-world="1"]{background:linear-gradient(130deg,#112643,#093943)}
 body[data-world="2"] canvas{background:radial-gradient(ellipse,#573245,#130e24)}
 @media(max-width:600px){.city-tools{gap:6px}.city-tools button{font-size:12px;padding:10px}.city-tools b{width:100%}}
 </style>
-<div class="rv-bar"><span>Ruthvik Reddy</span><a href="https://ruthvik-portfolio-gules.vercel.app/#projects" target="_blank" rel="noopener noreferrer">Portfolio <span aria-hidden="true">↗</span></a></div><main><nav><a href="https://ruthvik-portfolio-gules.vercel.app/research/gnn-d3qn.html">Explore GNN-D3QN ↗</a><small>Wireless research / V2X</small></nav>
+<style>a.rr-orbit {
+  position:fixed; right:max(16px,env(safe-area-inset-right)); bottom:calc(20px + env(safe-area-inset-bottom)); z-index:99;
+  display:grid; place-items:center; width:46px; height:46px; box-sizing:border-box; padding:0; margin:0;
+  background:linear-gradient(145deg,#27334a,#09101c); color:white; border:1px solid #ffffffb0; border-radius:50%;
+  box-shadow:0 4px 16px #07132638,inset 0 1px 1px #ffffff30; text-decoration:none;
+  font:800 16px/1 system-ui,sans-serif; letter-spacing:-1px; pointer-events:auto;
+}
+a.rr-orbit::before { content:"Portfolio"; position:absolute; right:calc(100% + 9px); top:50%; transform:translate(5px,-50%); opacity:0; pointer-events:none; background:#101929; color:#fff; padding:9px 13px; border-radius:10px; font:600 13px/1.2 system-ui,sans-serif; letter-spacing:normal; box-shadow:0 4px 16px #07132624 }
+a.rr-orbit:is(:hover,:focus-visible) { color:white; text-decoration:none; outline:2px solid #63dccc; outline-offset:2px }
+a.rr-orbit:is(:hover,:focus-visible)::before { opacity:1; transform:translate(0,-50%) }
+@media(prefers-reduced-motion:no-preference){a.rr-orbit::before{transition:opacity .18s,transform .18s}}
+</style>
+<a class="rr-orbit" aria-label="RR — Portfolio" href="https://ruthvik-portfolio-gules.vercel.app/#projects" target="_blank" rel="noopener noreferrer">RR</a><main><nav><a href="https://ruthvik-portfolio-gules.vercel.app/research/gnn-d3qn.html">Explore GNN-D3QN ↗</a><small>Wireless research / V2X</small></nav>
 <h1>GNN-SPN</h1><p>From labelled examples to a policy refined by reinforcement learning.</p>
 <div class="city-tools"><b>Traffic scenes</b><button aria-pressed="true">Open road</button><button aria-pressed="false">City centre</button><button aria-pressed="false">Rush hour</button></div><div class="grid"><section><div id="stats"></div><canvas title="Drag horizontally to rotate" width="1440" height="860" aria-label="Illustration of vehicles connected to one another or to a roadside radio tower"></canvas>
 <div class="tools"><button id="link" type="button">Show tower links</button><span id="legend">Vehicle to vehicle</span><button id="run">Pause</button></div></section>
