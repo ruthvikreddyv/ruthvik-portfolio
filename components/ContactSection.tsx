@@ -25,7 +25,7 @@ const contactItems = [
 
 const socials = [
   { icon: IconGithub, label: "GitHub", href: "https://github.com/ruthvikreddyv" },
-  { icon: IconLinkedin, label: "LinkedIn", href: "https://linkedin.com/in/ruthvikreddyv" },
+  { icon: IconLinkedin, label: "LinkedIn", href: "https://linkedin.com/in/ruthvik-reddy-v" },
 ];
 
 export function ContactSection() {
@@ -36,7 +36,7 @@ export function ContactSection() {
       </Reveal>
       <Reveal delay={60}>
         <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-14 text-center">
-          Get In Touch
+          Contact me
         </h2>
       </Reveal>
 
@@ -44,12 +44,10 @@ export function ContactSection() {
         <Reveal delay={100}>
           <div>
             <h3 className="font-display text-xl font-semibold text-ink mb-2">
-              Let&apos;s work together
+              Hiring for an IT role?
             </h3>
             <p className="text-ink-soft mb-8 leading-relaxed">
-              Open to software engineering roles, AI/ML positions, research
-              internships, and graduate study (Master&apos;s or PhD) — and always happy
-              to talk backend systems, applied ML, or blockchain.
+              I’m based in Hyderabad and open to relocation and travel. Send me the job title, location and what the team needs help with. I’d be happy to discuss how my experience fits.
             </p>
             <div className="space-y-4 mb-8">
               {contactItems.map((item) => {
@@ -144,7 +142,7 @@ export function ContactSection() {
                 id="message"
                 name="message"
                 rows={4}
-                placeholder="Tell me a bit about the opportunity or idea..."
+                placeholder="Role, team, location and next steps…"
                 className="w-full resize-y rounded-lg border border-line bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal transition-colors"
               />
             </div>
@@ -152,7 +150,7 @@ export function ContactSection() {
               type="submit"
               className="w-full rounded-lg bg-teal px-6 py-3 text-sm font-semibold text-white hover:bg-teal-strong transition-colors shadow-sm"
             >
-              Send Message
+              Open email draft
             </button>
           </form>
         </Reveal>

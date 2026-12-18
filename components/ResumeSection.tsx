@@ -3,15 +3,15 @@ import { IconDownload, IconEye } from "@/components/icons";
 
 const documents = [
   {
-    label: "Curriculum Vitae",
-    description: "Education, research projects, supervisors, publications, and academic references.",
-    file: "/Ruthvik_CV.pdf",
+    label: "Résumé",
+    description: "One page covering my IT skills, internships, education and selected projects.",
+    file: "/Ruthvik_Resume.pdf",
     primary: true,
   },
   {
-    label: "Résumé",
-    description: "Research and software development experience, project contributions, and technical skills.",
-    file: "/Ruthvik_Resume.pdf",
+    label: "Curriculum vitae",
+    description: "Two pages with more detail on backend development, machine learning and research projects.",
+    file: "/Ruthvik_CV.pdf",
     primary: false,
   },
 ];
@@ -24,13 +24,12 @@ export function ResumeSection() {
       </Reveal>
       <Reveal delay={60}>
         <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-3 text-center">
-          Resume &amp; CV
+          Résumé &amp; CV
         </h2>
       </Reveal>
       <Reveal delay={100}>
         <p className="text-ink-soft text-center max-w-xl mx-auto mb-12">
-          Explore my academic and professional journey through my Curriculum Vitae and
-          résumé.
+          Preview either PDF or download a copy.
         </p>
       </Reveal>
 

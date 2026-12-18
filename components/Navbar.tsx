@@ -5,11 +5,11 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { IconMenu, IconClose } from "@/components/icons";
 
 const links = [
-  { href: "#projects", label: "Projects" },
-  { href: "#publications", label: "Publications" },
   { href: "#about", label: "About" },
-  { href: "#research", label: "Research" },
   { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#publications", label: "Publications" },
   { href: "#contact", label: "Contact" },
 ];
 

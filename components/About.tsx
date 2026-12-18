@@ -4,9 +4,9 @@ import { IconPin, IconCode, IconBrain, IconTarget } from "@/components/icons";
 
 const facts = [
   { icon: IconPin, label: "Based in", value: "Hyderabad, India" },
-  { icon: IconCode, label: "Core strengths", value: "Software Engineering · AI/ML" },
-  { icon: IconBrain, label: "Research experience", value: "Research Intern, IIIT Naya Raipur" },
-  { icon: IconTarget, label: "Open to", value: "SWE · AI/ML · Research · Grad School" },
+  { icon: IconCode, label: "Core strengths", value: "Python · C++ · SQL" },
+  { icon: IconBrain, label: "Internships", value: "Cypwng · IIIT Naya Raipur" },
+  { icon: IconTarget, label: "Open to", value: "Relocation and travel" },
 ];
 
 export function About() {
@@ -25,13 +25,13 @@ export function About() {
         <Reveal delay={100}>
           <div className="space-y-5 text-lg leading-relaxed text-ink-soft">
             <p>
-              At IIIT Naya Raipur, I worked with Prof. Rajarshi Mahapatra on an NMICPS-funded project. We studied how a vehicle&apos;s choice of radio resources affects nearby links, measuring packet delivery, throughput, and delay across traffic densities.
+              I graduated from CSVTU, Bhilai, in 2026 with a B.Tech in Computer Science and Engineering, specialising in Data Science. I like following a problem from what someone sees on screen down to the code and data behind it.
             </p>
             <p>
-              At Cypwng, I built Django and PostgreSQL services for loan processing, repayment schedules, and OTP authentication. In EduChain, I used FastAPI and Ethereum to let a verifier check whether an academic credential matches the one an issuer registered.
+              At Cypwng, that meant working out how a loan application moves from submission to approval and how each repayment changes the balance. I built Django services for those steps and used PostgreSQL to track them.
             </p>
             <p>
-              I&apos;m seeking graduate research opportunities in computer science, AI, and machine learning. I&apos;m especially interested in graph learning, computer vision, and how models behave when conditions change.
+              My research internship at IIIT Naya Raipur gave me a different kind of debugging problem. To understand how traffic affected a model’s performance, I compared interference, delay and packet delivery across simulations. That habit of checking the evidence is something I want to bring to my next team.
             </p>
           </div>
         </Reveal>

@@ -39,7 +39,7 @@ export function Publications() {
 
       <Reveal delay={100}>
         <p className="text-ink-soft mb-12 max-w-2xl">
-          My work on graph learning for vehicle-to-everything communication examines how vehicles share spectrum as traffic density and interference change.
+          How can vehicles share a radio channel and still deliver messages on time? These papers explore that question using graph learning and network simulations.
         </p>
       </Reveal>
 

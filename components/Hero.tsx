@@ -12,10 +12,10 @@ export function Hero() {
       </div>
       <div className="intro-inner mx-auto max-w-6xl px-5 md:px-8">
         <div className="intro-copy">
-          <p className="role">AI researcher &amp; software engineer</p>
+          <p className="role">Open to full-time IT roles</p>
           <h1>Ruthvik Reddy<br /><span>Veerannagari</span></h1>
           <p className="bio">
-            I build software and study how machines learn. At IIIT Naya Raipur, I used graph neural networks to help connected vehicles share radio spectrum.
+            I’m a Computer Science graduate looking for a role in software development, QA, data analysis or IT support. I’ve built loan processing APIs with Django and evaluated machine learning models in Python.
           </p>
           <div className="intro-actions">
             <a href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
@@ -23,8 +23,8 @@ export function Hero() {
           </div>
           <div className="intro-social">
             <a href="https://github.com/ruthvikreddyv" aria-label="GitHub"><IconGithub className="size-5" /></a>
-            <a href="https://linkedin.com/in/ruthvikreddyv" aria-label="LinkedIn"><IconLinkedin className="size-5" /></a>
-            <a href="#publications">Publications <IconArrowUpRight className="size-4" /></a>
+            <a href="https://linkedin.com/in/ruthvik-reddy-v" aria-label="LinkedIn"><IconLinkedin className="size-5" /></a>
+            <a href="#contact">Contact me <IconArrowUpRight className="size-4" /></a>
           </div>
         </div>
         <figure className="portrait">

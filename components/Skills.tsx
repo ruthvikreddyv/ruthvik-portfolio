@@ -1,5 +1,4 @@
 import { Reveal } from "@/components/Reveal";
-import { SkillBar } from "@/components/SkillBar";
 import {
   IconCode,
   IconServer,
@@ -16,7 +15,7 @@ const categories = [
   {
     icon: IconCode,
     title: "Programming",
-    items: ["Python", "C", "C++", "SQL"],
+    items: ["Python", "C++", "SQL", "C"],
   },
   {
     icon: IconServer,
@@ -26,7 +25,7 @@ const categories = [
   {
     icon: IconLayout,
     title: "Frontend",
-    items: ["Next.js", "HTML5", "CSS3", "Bootstrap"],
+    items: ["React", "Next.js", "HTML5", "CSS3", "Bootstrap"],
   },
   {
     icon: IconBrain,
@@ -79,13 +78,10 @@ const categories = [
   },
 ];
 
-const proficiency = [
-  { label: "Python", level: 92 },
-  { label: "Machine Learning / Deep Learning", level: 85 },
-  { label: "Django / FastAPI", level: 85 },
-  { label: "Graph Neural Networks & DRL", level: 75 },
-  { label: "Blockchain (Ethereum / Solidity)", level: 78 },
-  { label: "Wireless Systems & Signal Processing", level: 70 },
+const examples = [
+  { label: "Backend development", detail: "At Cypwng, I used Django and PostgreSQL to keep loan status, approvals and payments in sync.", href: "https://lendfundz.vercel.app/" },
+  { label: "Testing edge cases", detail: "Try a zero interest rate or a down payment equal to the car price. The EMI calculator handles each case differently.", href: "https://lendfundz.vercel.app/emicalculator/" },
+  { label: "Data analysis", detail: "In the V2X explorer, compare how throughput and packet delivery change as more vehicles share the network.", href: "/research/gnn-d3qn.html" },
 ];
 
 export function Skills() {
@@ -128,15 +124,15 @@ export function Skills() {
 
         <Reveal delay={200}>
           <div className="corner-frame rounded-2xl border border-line bg-surface p-7 h-fit lg:sticky lg:top-24">
-            <p className="eyebrow mb-6">Core skills</p>
-            <div className="space-y-5">
-              {proficiency.map((s) => (
-                <SkillBar key={s.label} label={s.label} level={s.level} />
+            <p className="eyebrow mb-6">Skills in practice</p>
+            <div className="space-y-6">
+              {examples.map(({ label, detail, href }) => (
+                <div key={label}>
+                  <a className="font-semibold text-teal hover:underline" href={href} target="_blank" rel="noopener noreferrer">{label} ↗</a>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">{detail}</p>
+                </div>
               ))}
             </div>
-            <p className="mt-6 text-xs text-ink-faint">
-              Self-assessed proficiency, for a directional sense of depth across areas.
-            </p>
           </div>
         </Reveal>
       </div>

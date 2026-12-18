@@ -3,7 +3,6 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { ResearchInterests } from "@/components/ResearchInterests";
-import { CurrentResearchFocus } from "@/components/CurrentResearchFocus";
 import { Education } from "@/components/Education";
 import { Skills } from "@/components/Skills";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
@@ -21,14 +20,13 @@ export default function Home() {
       <Navbar />
       <main className="bg-paper text-ink">
         <Hero />
-        <Projects />
-        <Publications />
         <About />
-        <ResearchInterests />
-        <CurrentResearchFocus />
         <ExperienceTimeline />
-        <Education />
+        <Projects />
         <Skills />
+        <ResearchInterests />
+        <Publications />
+        <Education />
         <Certifications />
         <ResumeSection />
         <ContactSection />

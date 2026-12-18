@@ -22,9 +22,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteUrl = "https://ruthvik-portfolio-gules.vercel.app";
 const title =
-  "Ruthvik Reddy Veerannagari — Software Engineer & AI/ML Researcher";
+  "Ruthvik Reddy Veerannagari — IT Portfolio | Python, SQL & Software Development";
 const description =
-  "Computer Science graduate with a strong foundation in software engineering, backend development, and applied AI/ML — from full-stack and blockchain systems to research in computer vision, graph neural networks, and wireless communications at IIIT Naya Raipur. Open to software engineering roles, AI/ML positions, research internships, and graduate study.";
+  "Hyderabad-based Computer Science graduate seeking full-time IT roles in software development, QA, data analysis or technical support. Explore my Python, Django and SQL projects, internship experience and résumé.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     "Software Engineer",
     "AI/ML Engineer",
     "Machine Learning Engineer",
-    "Computer Science Researcher",
+    "Python Developer", "Software Testing", "Data Analysis", "IT Support", "PostgreSQL",
     "Graph Neural Networks",
     "Deep Reinforcement Learning",
     "Wireless Communications Research",
@@ -66,22 +66,18 @@ const jsonLd = {
   name: "Ruthvik Reddy Veerannagari",
   url: siteUrl,
   image: `${siteUrl}/profile.jpg`,
-  jobTitle: "Software Engineer & AI/ML Researcher",
   description,
   email: "mailto:ruthvikreddyv@gmail.com",
   sameAs: [
     "https://github.com/ruthvikreddyv",
-    "https://linkedin.com/in/ruthvikreddyv",
+    "https://linkedin.com/in/ruthvik-reddy-v",
   ],
-  affiliation: {
-    "@type": "CollegeOrUniversity",
-    name: "IIIT Naya Raipur",
-  },
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Chhattisgarh Swami Vivekanand Technical University",
   },
   knowsAbout: [
+    "Python", "SQL", "REST APIs", "Django", "PostgreSQL",
     "Artificial Intelligence",
     "Machine Learning",
     "Graph Neural Networks",

@@ -29,32 +29,135 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: "ArchViz-XR",
-    repository: "archviz-xr",
-    liveUrl: "https://archviz-xr-nlp.vercel.app",
-    subtitle: "AI-Powered XR Framework for Scientific Knowledge Visualisation",
-    categories: ["XR", "AI/ML"],
-    icon: IconGoggles,
-    tech: ["NLP", "Computer Vision", "Scene Graphs", "XR/AR", "Voice Interaction"],
+    title: "LendFundz",
+    repository: "lendfundz",
+    privateSource: true,
+    liveUrl: "https://lendfundz.vercel.app",
+    subtitle: "Loan processing and EMI calculator",
+    categories: ["Web"],
+    supervisor: "Dr. Nachiket Tapas",
+    icon: IconServer,
+    tech: ["Python", "Django", "PostgreSQL", "REST API", "OTP Auth"],
     bullets: [
-      "Designed an automated semantic-to-spatial XR compilation pipeline that transforms research paper diagrams into immersive 3D AR experiences using NLP, computer vision, and scene graph generation.",
-      "Developed multimodal AI modules for entity extraction, relationship reasoning, spatial scene construction, and adaptive content generation, eliminating manual AR authoring.",
-      "Implemented interactive visualisation with AI-generated explanations, voice interaction, and real-time exploration of Transformer architectures and scientific workflows.",
+      "I built Django APIs for loan applications, approvals and repayments, with PostgreSQL storing the records.",
+      "The public calculator shows how changes in the interest rate or term affect monthly payments and total interest."
+    ],
+  },
+  {
+    title: "ParkEase",
+    repository: "parkease",
+    liveUrl: "https://parkease-demo-iota.vercel.app",
+    subtitle: "Parking availability and reservations in Hyderabad",
+    categories: ["AI/ML", "Web"],
+    supervisor: "Mr. Abhinaw Jagtap",
+    icon: IconServer,
+    tech: ["Python", "Computer Vision", "OpenCV", "Concurrency Control"],
+    bullets: [
+      "I used OpenCV to detect occupied spaces and added checks to prevent two drivers from reserving the same bay.",
+      "The demo simulates arrivals and departures. Pick a free space to see the route from the entrance."
     ],
   },
   {
     title: "EduChain",
     repository: "educhain",
     liveUrl: "https://educhain-blush.vercel.app",
-    subtitle: "Blockchain-Based Academic Credential Verification",
+    subtitle: "Academic certificate verification",
     categories: ["Blockchain", "Web"],
     supervisor: "Mrs. Divya Shukla",
     icon: IconChain,
-    tech: ["Ethereum", "Solidity", "Hardhat", "IPFS", "FastAPI", "Next.js"],
+    tech: ["Python", "Ethereum", "Solidity", "Hardhat", "IPFS", "FastAPI", "Next.js"],
     bullets: [
-      "Developed a blockchain-based credential verification platform using Ethereum smart contracts for secure certificate issuance, verification, and revocation.",
-      "Integrated IPFS with SHA-256 cryptographic hashing to provide tamper-evident storage while enabling decentralised document retrieval.",
-      "Built a FastAPI backend with a wallet-authenticated Next.js frontend using Ethers.js, enabling trustless verification without centralised intermediaries.",
+      "I connected a Next.js interface to a FastAPI backend so issuers can register and revoke certificates.",
+      "Verifiers compare a document’s SHA-256 fingerprint with the record on Ethereum to check for changes."
+    ],
+  },
+  {
+    title: "Seva Pravaham",
+    repository: "seva-pravaham",
+    privateSource: true,
+    liveUrl: "https://seva-pravaham.vercel.app",
+    subtitle: "Income certificate applications in Telugu and English",
+    categories: ["Web"],
+    icon: IconServer,
+    tech: ["Next.js","TypeScript","PostgreSQL"],
+    bullets: [
+      "I built separate steps for document checks, field verification and the final decision. Each officer sees the work assigned to their role."
+    ],
+  },
+  {
+    title: "Contact Sheet",
+    repository: "photo-sharing-platform",
+    liveUrl: "https://photo-sharing-platform-five.vercel.app",
+    subtitle: "Private photo galleries for events",
+    categories: ["Web"],
+    icon: IconServer,
+    tech: ["React","Express","Prisma"],
+    bullets: [
+      "Event teams upload and organise photographs. Customers use a private link and PIN to open their gallery."
+    ],
+  },
+  {
+    title: "Field to Family",
+    repository: "field-to-family",
+    liveUrl: "https://field-to-family.vercel.app",
+    subtitle: "Vegetable orders and delivery checks",
+    categories: ["Web"],
+    icon: IconServer,
+    tech: ["Next.js","Google Apps Script"],
+    bullets: [
+      "Customers in Hyderabad can check their PIN code, choose produce and send an order through WhatsApp."
+    ],
+  },
+  {
+    title: "Opollo Medical and General Stores",
+    repository: "opollo-medical",
+    liveUrl: "https://opollo-medical-vantimamidi.vercel.app",
+    subtitle: "Pharmacy catalogue and delivery enquiries",
+    categories: ["Web"],
+    icon: IconServer,
+    tech: ["JavaScript", "CSS"],
+    bullets: [
+      "Customers can search the catalogue, build a list and send a delivery enquiry to the store with their contact details."
+    ],
+  },
+  {
+    title: "MoodNest",
+    repository: "mental-health-tracker",
+    liveUrl: "https://mental-health-tracker-rosy.vercel.app",
+    subtitle: "Mood check-ins and private journaling",
+    categories: ["AI/ML"],
+    supervisor: "Mr. Ramakant Ganjeshwar",
+    icon: IconBrain,
+    tech: ["Python", "NLP", "Django", "JavaScript"],
+    bullets: [
+      "I used natural language processing to classify sentiment in journal entries.",
+      "The demo combines guided prompts with a seven-day view of mood check-ins."
+    ],
+  },
+  {
+    title: "ArchViz-XR",
+    repository: "archviz-xr",
+    liveUrl: "https://archviz-xr-nlp.vercel.app",
+    subtitle: "Interactive models from scientific diagrams",
+    categories: ["XR", "AI/ML"],
+    icon: IconGoggles,
+    tech: ["NLP", "Computer Vision", "Scene Graphs", "XR/AR", "Voice Interaction"],
+    bullets: [
+      "I used computer vision and language processing to identify components and connections in research diagrams.",
+      "The viewer turns those relationships into an interactive scene that users can explore with voice commands."
+    ],
+  },
+  {
+    title: "SkyGuard-AI",
+    repository: "skyguard-ai",
+    privateSource: true,
+    subtitle: "Detecting unusual radio signals",
+    categories: ["Wireless", "AI/ML"],
+    icon: IconRadio,
+    tech: ["Python", "CNNs", "Autoencoders", "Spectrograms"],
+    bullets: [
+      "I converted simulated radio signals into spectrograms and trained neural networks to classify them.",
+      "I tested how overlapping signals affected drone detection and anomaly detection."
     ],
   },
   {
@@ -62,128 +165,34 @@ const projects: Project[] = [
     repository: "gnn-d3qn",
     liveUrl: "/research/gnn-d3qn.html",
     privateSource: true,
-    subtitle: "Deep Reinforcement Learning for C-V2X",
+    subtitle: "Radio channel selection for connected vehicles",
     categories: ["Wireless", "AI/ML"],
     supervisor: "Prof. Rajarshi Mahapatra",
     icon: IconRadio,
     tech: ["Graph Neural Networks", "Deep RL", "TensorFlow"],
-    bullets: ["Models interference between vehicle links to allocate radio resources and transmit power.", "Evaluates throughput and packet delivery as vehicle density changes."],
-    badge: "Published in IEEE Communications Letters",
-  },
-  {
-    title: "Seva Pravaham",
-    repository: "seva-pravaham",
-    privateSource: true,
-    liveUrl: "https://seva-pravaham.vercel.app",
-    subtitle: "Telugu and English Income Certificate Workflow",
-    categories: ["Web"],
-    icon: IconServer,
-    tech: ["Next.js","TypeScript","PostgreSQL"],
-    bullets: ["Clerks, field officers, and decision officers move applications through document scrutiny, field verification, and final review."],
-  },
-  {
-    title: "ParkEase",
-    repository: "parkease",
-    liveUrl: "https://parkease-demo-iota.vercel.app",
-    subtitle: "Hyderabad parking simulator with interactive bay routing",
-    categories: ["AI/ML", "Web"],
-    supervisor: "Mr. Abhinaw Jagtap",
-    icon: IconServer,
-    tech: ["Computer Vision", "OpenCV", "Concurrency Control"],
     bullets: [
-      "The public demo simulates arrivals and departures. Select a free bay to see the route from the entrance.",
-      "Implemented concurrency control mechanisms to prevent duplicate reservations and ensure data consistency.",
-      "The 3D tour illustrates proximity-based booking without using live CCTV feeds.",
+      "I modelled interference between vehicles as a graph and trained an agent to choose radio channels and transmit power.",
+      "I measured packet delivery and throughput as traffic density increased."
     ],
-  },
-  {
-    title: "Contact Sheet",
-    repository: "photo-sharing-platform",
-    liveUrl: "https://photo-sharing-platform-five.vercel.app",
-    subtitle: "Event Photo Sharing",
-    categories: ["Web"],
-    icon: IconServer,
-    tech: ["React","Express","Prisma"],
-    bullets: ["Teams upload and curate event photographs. Customers open a published gallery using a private link and PIN."],
+    badge: "Published in IEEE Communications Letters",
   },
   {
     title: "GNN-SPN",
     repository: "gnn-spn",
     liveUrl: "/research/gnn-spn.html",
-    subtitle: "Graph-Based Resource Allocation in V2X Networks",
+    subtitle: "Comparing network policies in simulated traffic",
     categories: ["Wireless", "AI/ML"],
     supervisor: "Prof. Rajarshi Mahapatra",
     icon: IconRadio,
     tech: ["Graph Learning", "PPO", "V2X"],
-    bullets: ["Combines supervised pretraining with reinforcement learning for resource allocation.", "Compares policies across vehicle densities in simulation."],
-  },
-  {
-    title: "MoodNest",
-    repository: "mental-health-tracker",
-    liveUrl: "https://mental-health-tracker-rosy.vercel.app",
-    subtitle: "Mood Tracking and Private Journaling",
-    categories: ["AI/ML"],
-    supervisor: "Mr. Ramakant Ganjeshwar",
-    icon: IconBrain,
-    tech: ["NLP", "Django", "JavaScript"],
     bullets: [
-      "The browser-based demo supports mood check-ins, journal prompts, and seven-day trends.",
-      "Applied NLP techniques for text preprocessing, feature extraction, and sentiment classification.",
-      "Built visualisation dashboards to track longitudinal mood trends and behavioural changes.",
-    ],
-  },
-  {
-    title: "LendFundz",
-    repository: "lendfundz",
-    privateSource: true,
-    liveUrl: "https://lendfundz.vercel.app",
-    subtitle: "Loan Management & Financial Workflow Automation Platform",
-    categories: ["Web"],
-    supervisor: "Dr. Nachiket Tapas",
-    icon: IconServer,
-    tech: ["Django", "PostgreSQL", "REST API", "OTP Auth"],
-    bullets: [
-      "Developed a fintech platform supporting end-to-end loan lifecycle management, approval workflows, EMI computation, and repayment tracking.",
-      "Built scalable backend services using Django and PostgreSQL with REST APIs for seamless frontend integration.",
-      "Implemented OTP-based authentication, role-based access control, and secure session management for financial applications.",
-    ],
-  },
-  {
-    title: "Opollo Medical and General Stores",
-    repository: "opollo-medical",
-    liveUrl: "https://opollo-medical-vantimamidi.vercel.app",
-    subtitle: "Local catalogue and delivery enquiries",
-    categories: ["Web"],
-    icon: IconServer,
-    tech: ["JavaScript", "CSS"],
-    bullets: ["Browse the store catalogue, build a list and ask the pharmacy about local delivery."],
-  },
-  {
-    title: "Field to Family",
-    repository: "field-to-family",
-    liveUrl: "https://field-to-family.vercel.app",
-    subtitle: "Vegetable Delivery in Hyderabad",
-    categories: ["Web"],
-    icon: IconServer,
-    tech: ["Next.js","Google Apps Script"],
-    bullets: ["Customers browse vegetables, check their delivery pincode, and place orders."],
-  },
-  {
-    title: "SkyGuard-AI",
-    repository: "skyguard-ai",
-    privateSource: true,
-    subtitle: "RF Signal Classification and Anomaly Detection",
-    categories: ["Wireless", "AI/ML"],
-    icon: IconRadio,
-    tech: ["Python", "CNNs", "Autoencoders", "Spectrograms"],
-    bullets: [
-      "Classified simulated RF signals using time-frequency spectrograms.",
-      "Evaluated classification and anomaly detection with overlapping signals and interference.",
+      "I combined supervised training with reinforcement learning to allocate radio resources.",
+      "I compared policies across traffic densities to see how well each maintained reliable communication."
     ],
   },
 ];
 
-const filters: Category[] = ["All", "AI/ML", "Wireless", "Blockchain", "XR", "Web"];
+const filters: Category[] = ["All", "Web", "AI/ML", "Blockchain", "XR", "Wireless"];
 
 export function Projects() {
   const [active, setActive] = useState<Category>("All");
@@ -199,7 +208,7 @@ export function Projects() {
   return (
     <section id="projects" className="mx-auto max-w-6xl px-5 md:px-8 py-16">
       <div className="work-heading">
-        <h2><span className="index-label">01 / </span>Projects <sup aria-live="polite">{visible.length}</sup></h2>
+        <h2>Projects <sup aria-live="polite">{visible.length}</sup></h2>
         <input type="search" placeholder="Search projects or tools" aria-label="Search projects or tools"
           value={query} onChange={(event) => setQuery(event.target.value)} />
       </div>

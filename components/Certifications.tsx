@@ -5,7 +5,7 @@ const certifications = [
   { name: "Machine Learning with Python", issuer: "IBM" },
   { name: "AI & Azure AI Fundamentals", issuer: "Microsoft" },
   { name: "Generative AI Essentials", issuer: "LinkedIn & Microsoft" },
-  { name: "Advanced Software Engineering", issuer: "Walmart" },
+  { name: "Advanced Software Engineering Simulation", issuer: "Walmart" },
   { name: "Data Analytics Simulation", issuer: "Accenture & Deloitte" },
   { name: "Software Engineering Simulation", issuer: "Wells Fargo" },
 ];
@@ -18,7 +18,7 @@ export function Certifications() {
       </Reveal>
       <Reveal delay={60}>
         <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-12">
-          Certifications
+          Certifications &amp; job simulations
         </h2>
       </Reveal>
 

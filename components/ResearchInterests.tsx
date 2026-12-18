@@ -1,32 +1,24 @@
 import { Reveal } from "@/components/Reveal";
-import { IconRadio, IconBrain, IconNetwork, IconGoggles, IconChain, IconTarget } from "@/components/icons";
+import { IconCode, IconTarget, IconDatabase, IconNetwork, IconBrain, IconServer } from "@/components/icons";
 
 const interests = [
-  { icon: IconBrain, label: "Artificial Intelligence" },
-  { icon: IconBrain, label: "Computer Vision" },
-  { icon: IconBrain, label: "Natural Language Processing" },
-  { icon: IconNetwork, label: "Graph Neural Networks" },
-  { icon: IconTarget, label: "Deep Reinforcement Learning" },
-  { icon: IconGoggles, label: "Extended Reality" },
-  { icon: IconChain, label: "Blockchain Systems" },
-  { icon: IconNetwork, label: "Edge Intelligence" },
-  { icon: IconBrain, label: "Machine Learning for Wireless Networks" },
-  { icon: IconRadio, label: "5G/6G Wireless Communications" },
-  { icon: IconTarget, label: "Wireless Resource Allocation" },
-  { icon: IconNetwork, label: "Internet of Things" },
-  { icon: IconRadio, label: "Physical Layer Security" },
-  { icon: IconNetwork, label: "Intelligent Network Management" },
+  { icon: IconCode, label: "Software development" },
+  { icon: IconServer, label: "Python and backend development" },
+  { icon: IconTarget, label: "Software testing and QA" },
+  { icon: IconDatabase, label: "Data analysis" },
+  { icon: IconNetwork, label: "IT and application support" },
+  { icon: IconBrain, label: "Applied machine learning" },
 ];
 
 export function ResearchInterests() {
   return (
     <section id="research" className="mx-auto max-w-6xl px-5 md:px-8 py-20 md:py-28 border-t border-line">
       <Reveal>
-        <p className="eyebrow mb-3">research_interests.list()</p>
+        <p className="eyebrow mb-3">career.goals</p>
       </Reveal>
       <Reveal delay={60}>
         <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight mb-12">
-          Research Interests
+          Roles I’m looking for
         </h2>
       </Reveal>
 

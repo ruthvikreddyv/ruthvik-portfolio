@@ -4,12 +4,12 @@ const timeline = [
   {
     title: "Research Intern",
     subtitle: "IIIT Naya Raipur",
-    date: "2026",
+    date: "2026 · Completed",
     current: false,
     bullets: [
-      "Worked with Prof. Rajarshi Mahapatra on an NMICPS-funded project on network management and signal processing for 5G and beyond.",
-      "Developed graph-based policies for selecting radio resources and transmit power in cellular V2X networks.",
-      "Compared V2I throughput, V2V packet delivery, delay, and interference as vehicle density changed.",
+      "Developed Python workflows to prepare data, train models and compare results for an NMICPS-funded project with Prof. Rajarshi Mahapatra.",
+      "Used graph neural networks and reinforcement learning to decide which radio channels vehicles could share.",
+      "Measured throughput, delay and packet delivery at different traffic densities and documented the experiments for research papers.",
     ],
   },
   {
@@ -18,10 +18,9 @@ const timeline = [
     date: "Jan 2025 – Jun 2025",
     current: false,
     bullets: [
-      "Engineered backend modules for loan origination, approval workflows, repayment tracking, and status management using Django and PostgreSQL, improving operational efficiency across the lending platform.",
-      "Implemented secure OTP-based two-factor authentication, role-based access control, and session management to satisfy production security and compliance requirements.",
-      "Designed and developed RESTful APIs for seamless integration with a Next.js frontend, enabling parallel development and scalable client-server communication.",
-      "Built modular EMI calculation and repayment scheduling services supporting multiple loan products while improving maintainability, numerical accuracy, and regression reliability.",
+      "Built Django services and PostgreSQL tables for loan applications, approvals and repayment tracking.",
+      "Connected a Next.js frontend to REST APIs and implemented OTP sign-in, role permissions and session management.",
+      "Wrote the logic for monthly instalments and repayment schedules across loan products.",
     ],
   },
 ];
