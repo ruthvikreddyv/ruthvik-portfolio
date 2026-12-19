@@ -9,10 +9,17 @@ export function ThemeToggle() {
 
   useEffect(() => {
     setMounted(true);
-    if (typeof window !== "undefined") {
-      const isDark = document.documentElement.classList.contains("dark");
-      setTheme(isDark ? "dark" : "light");
-    }
+    const root = document.documentElement;
+    setTheme(root.classList.contains("dark") ? "dark" : "light");
+    const sync = (event: StorageEvent) => {
+      if (event.storageArea !== window.localStorage || (event.key !== "theme" && event.key !== null)) return;
+      const dark = event.newValue === "dark" ||
+        (event.newValue === null && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      root.classList.toggle("dark", dark);
+      setTheme(dark ? "dark" : "light");
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   }, []);
 
   if (!mounted) {
@@ -22,12 +29,11 @@ export function ThemeToggle() {
   const toggle = () => {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
-    if (next === "dark") {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
+    document.documentElement.classList.toggle("dark", next === "dark");
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // The chosen theme still applies for this visit.
     }
   };
 
